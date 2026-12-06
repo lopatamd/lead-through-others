@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Build a playable browser learning game with the HKUDS Game-Anything harness for Vasile, Principal Tech Lead at Worldline DX: 4-5 sprints, choice cards, meters (capability, ownership, delivery, energy), fictional TLs, cited leadership sources, reflection screen, warm responsive UI, English only, static GitHub Pages at lopatamd.github.io/lead-through-others — ga init --adopt, greybox, polished slice, ga verify must pass; do not submit to GameHub.",
+  "ruleSources": [
+    {
+      "id": "hersey-blanchard",
+      "publisher": "Hersey & Blanchard",
+      "version": "Situational Leadership (public summaries)",
+      "url": "https://www.blanchard.com/situational-leadership/",
+      "summary": "Leadership style should match follower readiness.",
+      "scope": "public"
+    },
+    {
+      "id": "larson-staff",
+      "publisher": "Will Larson",
+      "version": "Staff Engineer (2021)",
+      "url": "https://leaddev.com/team/what-is-the-role-of-a-staff-plus-engineer",
+      "summary": "Staff-plus leaders multiply through others; heroics bottleneck the org.",
+      "scope": "public"
+    },
+    {
+      "id": "fournier-managers-path",
+      "publisher": "Camille Fournier",
+      "version": "The Manager's Path (2017)",
+      "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/",
+      "summary": "Grow tech leads with ownership; managers redirect product without absorbing delivery.",
+      "scope": "public"
+    },
+    {
+      "id": "marquet-turn-ship",
+      "publisher": "L. David Marquet",
+      "version": "Turn the Ship Around! (2012)",
+      "url": "https://davidmarquet.com/turn-the-ship-around/",
+      "summary": "Intent-based leadership pushes decision rights to the people doing the work.",
+      "scope": "public"
+    },
+    {
+      "id": "appelo-delegation",
+      "publisher": "Jurgen Appelo",
+      "version": "Management 3.0 delegation levels",
+      "url": "https://management30.com/practice/delegation-board/",
+      "summary": "Delegation spans seven levels; effective handoffs specify outcome and context.",
+      "scope": "public"
+    },
+    {
+      "id": "house-protocol",
+      "publisher": "Game design",
+      "version": "1.0",
+      "file": "design/domain-protocol.md",
+      "summary": "Fictional Worldline DX squads and meter model.",
+      "scope": "public"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "4-5 sprints",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "expect": "typeof s.reach === 'number' && typeof s.trust === 'number'"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "reflection screen",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": ["open", "read", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "right", "left", "left", "left", "left", "left"],
+        "expect": "st !== 'playing' && !!document.querySelector('#tally p')"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "English only",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "expect": "document.documentElement.lang === 'en'"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "ga verify must pass",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "expect": "typeof window.__GA__ !== 'undefined'"
+      }
+    }
+  ]
+}

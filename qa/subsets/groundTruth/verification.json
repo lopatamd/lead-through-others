@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "game": "lead-through-others",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-06T21:51:29.001Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "groundTruth": {
+      "status": "PASS",
+      "summary": "every skill rule decides the outcome (informed 100%; K1 0%, K2 0%, K3 0%, K4 0%, K5 0%)",
+      "details": {
+        "informedWin": 1,
+        "rules": [
+          {
+            "id": "K1",
+            "statement": "Match leadership style to a tech lead's readiness: direct when new, coach when learning, delegate when capable.",
+            "winWithMisconception": 0,
+            "offeredIn": 1,
+            "chosen": 228,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "K2",
+            "statement": "Delegate with clear outcome and context (higher delegation levels), not vague tasks or reclaiming the work.",
+            "winWithMisconception": 0,
+            "offeredIn": 1,
+            "chosen": 228,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "K3",
+            "statement": "Use intent-based leadership: set guardrails and let TLs state 'I intend to…' instead of taking the keyboard.",
+            "winWithMisconception": 0,
+            "offeredIn": 1,
+            "chosen": 228,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "K4",
+            "statement": "Avoid hero mode: doing it yourself boosts short-term delivery but drains energy and stalls team capability.",
+            "winWithMisconception": 0,
+            "offeredIn": 1,
+            "chosen": 228,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "K5",
+            "statement": "Redirect product pressure to the owning tech lead; the principal sets direction without becoming the delivery manager.",
+            "winWithMisconception": 0,
+            "offeredIn": 1,
+            "chosen": 228,
+            "ok": true,
+            "problems": []
+          }
+        ]
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:51bf1d6155028cf9a52684eb13d839c3d59962c7e4dcd22573ec4dfa70e22d33",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:51bf1d6155028cf9a52684eb13d839c3d59962c7e4dcd22573ec4dfa70e22d33"
+  },
+  "reportFile": "qa/subsets/groundTruth/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

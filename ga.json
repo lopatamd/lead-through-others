@@ -1,0 +1,392 @@
+{
+  "id": "lead-through-others",
+  "title": "Lead Through Others",
+  "version": "0.1.0",
+  "claims": {
+    "knowledge": true,
+    "agents": false
+  },
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "i18n": {
+    "locales": [
+      "en"
+    ],
+    "default": "en"
+  },
+  "knowledgeGoal": "Practice delegating, coaching tech leads, and resisting hero-mode without acting as delivery manager.",
+  "pipeline": 2,
+  "genre": "Branching story",
+  "engine": "plain",
+  "entry": "game/index.html",
+  "workflow": "branching-story",
+  "template": "branching-story",
+  "domain": "Principal tech leadership (fictional Worldline DX)",
+  "minutes": 5,
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "look": {
+    "style": "ink-wash",
+    "dimension": "2.5d",
+    "palette": [
+      "#e3d0a6",
+      "#f5e6c5",
+      "#2e3532",
+      "#9e3b2b",
+      "#ffffff",
+      "#9e3b2b",
+      "#50654c",
+      "#798d7a",
+      "#353d35",
+      "#d9c296"
+    ],
+    "stylisation": "Dry ink strokes on fibrous paper.",
+    "camera": "Frontal cutaway over a production desk, faces and work in the same shot",
+    "conceit": "community print publishing"
+  },
+  "art": {
+    "line": "code",
+    "staging": {
+      "cases": [
+        {
+          "id": "open-desk",
+          "seed": 1,
+          "prefix": [],
+          "action": "open",
+          "actor": "nina"
+        },
+        {
+          "id": "delegate-call",
+          "seed": 1,
+          "prefix": ["open", "read", "left", "left"],
+          "action": "left",
+          "actor": "omar"
+        },
+        {
+          "id": "close-quarter",
+          "seed": 1,
+          "prefix": ["open", "read", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "right", "left", "left", "left", "left"],
+          "action": "left",
+          "actor": "nina"
+        },
+        {
+          "id": "hero-trap",
+          "seed": 1,
+          "prefix": ["open", "read", "right", "right", "right", "right"],
+          "action": "right",
+          "actor": "omar"
+        }
+      ]
+    }
+  },
+  "style": {
+    "pack": "ink-and-paper"
+  },
+  "onboarding": {
+    "firstAction": "open"
+  },
+  "firstlook": {
+    "en": {
+      "about": [
+        "Lead Through Others",
+        "Worldline DX · Principal Tech Lead desk"
+      ],
+      "goal": [
+        "Grow your tech leads across five sprints—not the hero, not the delivery manager."
+      ],
+      "firstAction": [
+        "Open the quarter board.",
+        "Open quarter board"
+      ],
+      "confirmed": [
+        "Quarter board opened."
+      ],
+      "nextAction": [
+        "Read the team pulse.",
+        "Review team pulse"
+      ]
+    }
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "intake-open",
+        "seed": 1,
+        "prefix": [],
+        "action": "open"
+      },
+      {
+        "id": "intake-read",
+        "seed": 1,
+        "prefix": [
+          "open"
+        ],
+        "action": "read"
+      },
+      {
+        "id": "intake-promise-creator",
+        "seed": 1,
+        "prefix": [
+          "open",
+          "read"
+        ],
+        "action": "left"
+      },
+      {
+        "id": "intake-promise-editor",
+        "seed": 1,
+        "prefix": [
+          "open",
+          "read"
+        ],
+        "action": "right"
+      },
+      {
+        "id": "release-left",
+        "seed": 1,
+        "prefix": [
+          "open",
+          "read",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "action": "left"
+      },
+      {
+        "id": "release-right",
+        "seed": 1,
+        "prefix": [
+          "open",
+          "read",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "right",
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "action": "right"
+      },
+      {
+        "id": "proof-left",
+        "seed": 1,
+        "prefix": [
+          "open",
+          "read",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "action": "left"
+      },
+      {
+        "id": "proof-right",
+        "seed": 1,
+        "prefix": [
+          "open",
+          "read",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "action": "right"
+      }
+    ]
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "time": {
+          "type": "integer"
+        },
+        "energy": {
+          "type": "integer"
+        },
+        "capability": {
+          "type": "integer"
+        },
+        "reach": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        },
+        "trust": {
+          "type": "integer"
+        },
+        "rush": {
+          "type": "integer"
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "credit": {
+          "type": "boolean"
+        },
+        "open": {
+          "type": "boolean"
+        },
+        "commercial": {
+          "type": "boolean"
+        },
+        "permission": {
+          "type": "boolean"
+        },
+        "proofed": {
+          "type": "boolean"
+        },
+        "volunteer": {
+          "type": "boolean"
+        },
+        "reserved": {
+          "type": "boolean"
+        },
+        "delivered": {
+          "type": "boolean"
+        },
+        "standby": {
+          "type": "boolean"
+        },
+        "material": {
+          "enum": [
+            "none",
+            "feature",
+            "alternate",
+            "house"
+          ]
+        },
+        "promise": {
+          "enum": [
+            "none",
+            "creator",
+            "editor"
+          ]
+        },
+        "room": {
+          "enum": [
+            "none",
+            "side-room",
+            "front-desk"
+          ]
+        },
+        "restriction": {
+          "enum": [
+            "ND",
+            "SA",
+            "NC"
+          ]
+        },
+        "pressure": {
+          "type": "number"
+        }
+      }
+    },
+    "actionSpace": {
+      "open": {},
+      "read": {},
+      "left": {},
+      "right": {},
+      "wait": {}
+    },
+    "seats": {
+      "mode": "turn",
+      "ids": [
+        "player"
+      ]
+    },
+    "tasks": {
+      "difficulties": [
+        0,
+        1,
+        2
+      ],
+      "defaultDifficulty": 2,
+      "scenarios": [
+        "solo"
+      ],
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 700000,
+          "to": 709999
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "commitment-conditioned-release",
+        "description": "Carry a promise from intake through publication, balancing permissions, credit, audience and the deadline.",
+        "eval": {
+          "split": "heldout",
+          "scenario": "solo",
+          "metrics": [
+            "success",
+            "audience",
+            "minutes"
+          ]
+        },
+        "leakCheck": "Change the unrevealed creator schedule, travel delay and RNG while preserving the current desk and actions."
+      }
+    ]
+  },
+  "subtitle": "Worldline DX · Principal Tech Lead desk"
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "game": "lead-through-others",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-06T21:51:38.237Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "outcome": {
+      "status": "PASS",
+      "summary": "informed 92%, random 0%, idle 0%; win in ~21 steps",
+      "details": {
+        "winRates": {
+          "idle": 0,
+          "random": 0,
+          "informed": 0.9166666666666666
+        },
+        "medianWinSteps": 21,
+        "sample": {
+          "idle": {
+            "completed": 6,
+            "requested": 6,
+            "wins": 0,
+            "seedFrom": 1000,
+            "seedTo": 1005
+          },
+          "random": {
+            "completed": 40,
+            "requested": 40,
+            "wins": 0,
+            "seedFrom": 1000,
+            "seedTo": 1039
+          },
+          "informed": {
+            "completed": 12,
+            "requested": 12,
+            "wins": 11,
+            "seedFrom": 1000,
+            "seedTo": 1011
+          }
+        },
+        "contract": {
+          "kind": "default-browser-episode",
+          "thresholds": {
+            "informedWin": 0.6,
+            "randomWin": 0.05,
+            "idleWin": 0,
+            "learningGap": 0.3,
+            "minFontPx1080": 18,
+            "minContrast": 4.5
+          },
+          "maxSteps": 600,
+          "minWinSteps": 20
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:68abe5bcb56c911652125b7aaa759b3f91035db0629408ab5153fe31f68b9fc1",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:68abe5bcb56c911652125b7aaa759b3f91035db0629408ab5153fe31f68b9fc1"
+  },
+  "reportFile": "qa/subsets/outcome/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "game": "lead-through-others",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-06T21:42:21.947Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "coreLoop": {
+      "status": "PASS",
+      "summary": "58 episodes ran clean, 58 reached an ending",
+      "details": {
+        "episodes": 58,
+        "ended": 58
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:168a87e8da3c479cb95d7f7a466df1f98744c87f044578a5c934392d76d864ee",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:168a87e8da3c479cb95d7f7a466df1f98744c87f044578a5c934392d76d864ee"
+  },
+  "reportFile": "qa/subsets/coreLoop/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

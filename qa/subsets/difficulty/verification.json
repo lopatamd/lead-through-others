@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "game": "lead-through-others",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-06T22:06:50.097Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "difficulty": {
+      "status": "PASS",
+      "summary": "turn pressure follows the plan (ρ = 1.00 ≥ 0.9 over 3 checkpoints and 12 matched runs)",
+      "details": {
+        "model": "turnPressure",
+        "rho": 1,
+        "need": 0.9,
+        "rows": [
+          {
+            "turn": 0,
+            "intended": 1,
+            "entered": 12,
+            "measured": 0.14285714285714282
+          },
+          {
+            "turn": 7,
+            "intended": 3,
+            "entered": 12,
+            "measured": 0.44696969696969696
+          },
+          {
+            "turn": 14,
+            "intended": 5,
+            "entered": 12,
+            "measured": 0.5541125541125541
+          }
+        ],
+        "problems": [],
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011
+        ],
+        "reached": [
+          12,
+          12,
+          12
+        ],
+        "beatMortality": [
+          {
+            "id": "intake",
+            "kind": "teach",
+            "intended": 1,
+            "entered": 52,
+            "measured": 0
+          },
+          {
+            "id": "proof",
+            "kind": "practise",
+            "intended": 3,
+            "entered": 52,
+            "measured": 0
+          },
+          {
+            "id": "release",
+            "kind": "climax",
+            "intended": 5,
+            "entered": 52,
+            "measured": 0.9807692307692307
+          }
+        ]
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:c7d159fc74bdf78b4d9563d3eb8a216e847ec140a0879d42e0d334d36f1f458d",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:c7d159fc74bdf78b4d9563d3eb8a216e847ec140a0879d42e0d334d36f1f458d"
+  },
+  "reportFile": "qa/subsets/difficulty/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

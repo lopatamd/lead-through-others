@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "hersey-blanchard",
+      "publisher": "Hersey & Blanchard",
+      "version": "Situational Leadership (public summaries)",
+      "url": "https://www.blanchard.com/situational-leadership/",
+      "summary": "Effective leadership style depends on follower readiness; directing, coaching, supporting, and delegating match development level.",
+      "scope": "public"
+    },
+    {
+      "id": "larson-staff",
+      "publisher": "Will Larson",
+      "version": "Staff Engineer (2021)",
+      "summary": "Senior leaders multiply through others; heroics and becoming the bottleneck undermine the org.",
+      "scope": "public"
+    },
+    {
+      "id": "fournier-managers-path",
+      "publisher": "Camille Fournier",
+      "version": "The Manager's Path (2017)",
+      "summary": "Grow tech leads by giving ownership; managers interface with product without absorbing delivery.",
+      "scope": "public"
+    },
+    {
+      "id": "marquet-turn-ship",
+      "publisher": "L. David Marquet",
+      "version": "Turn the Ship Around! (2012)",
+      "summary": "Intent-based leadership: push decision rights down; leaders say what they intend, not what to do.",
+      "scope": "public"
+    },
+    {
+      "id": "appelo-delegation",
+      "publisher": "Jurgen Appelo",
+      "version": "Management 3.0 — seven levels of delegation",
+      "summary": "Delegation is a spectrum; meaningful delegation specifies outcome and context, not just tasks.",
+      "scope": "public"
+    },
+    {
+      "id": "house-protocol",
+      "publisher": "Game design",
+      "version": "1.0",
+      "file": "design/domain-protocol.md",
+      "summary": "Fictional Worldline DX squads, meters, and sprint pacing.",
+      "scope": "public"
+    }
+  ],
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "statement": "Match leadership style to a tech lead's readiness: direct when new, coach when learning, delegate when capable.",
+      "sourceId": "hersey-blanchard",
+      "section": "Situational Leadership II",
+      "boundary": "simplified",
+      "boundaryNote": "Four fictional TLs with discrete readiness levels; effects are stylised meters.",
+      "verification": "Coaching a low-readiness TL beats rescuing; delegating to a high-readiness TL beats micromanaging on the same seed.",
+      "dependsOn": []
+    },
+    {
+      "id": "K2",
+      "kind": "skill",
+      "statement": "Delegate with clear outcome and context (higher delegation levels), not vague tasks or reclaiming the work.",
+      "sourceId": "appelo-delegation",
+      "section": "Seven levels of delegation",
+      "boundary": "simplified",
+      "boundaryNote": "Choice cards encode delegation quality in meter payoffs.",
+      "verification": "Clear outcome-plus-context delegation raises ownership with a short delivery dip; hero fixes invert that pattern.",
+      "dependsOn": []
+    },
+    {
+      "id": "K3",
+      "kind": "skill",
+      "statement": "Use intent-based leadership: set guardrails and let TLs state 'I intend to…' instead of taking the keyboard.",
+      "sourceId": "marquet-turn-ship",
+      "section": "Leader–leader model",
+      "boundary": "simplified",
+      "boundaryNote": "Architecture and release beats test intent vs personal execution.",
+      "verification": "Setting direction without implementing preserves ownership and capability on repeated seeds.",
+      "dependsOn": []
+    },
+    {
+      "id": "K4",
+      "kind": "skill",
+      "statement": "Avoid hero mode: doing it yourself boosts short-term delivery but drains energy and stalls team capability.",
+      "sourceId": "larson-staff",
+      "section": "Working on vs through the team",
+      "boundary": "simplified",
+      "boundaryNote": "Late-night AI fix and incident rescue choices embody the trade-off.",
+      "verification": "Hero actions raise delivery immediately and lower capability, ownership, and energy.",
+      "dependsOn": []
+    },
+    {
+      "id": "K5",
+      "kind": "skill",
+      "statement": "Redirect product pressure to the owning tech lead; the principal sets direction without becoming the delivery manager.",
+      "sourceId": "fournier-managers-path",
+      "section": "Tech lead / manager interfaces",
+      "boundary": "simplified",
+      "boundaryNote": "PM escalations are redirected or absorbed in choice outcomes.",
+      "verification": "Redirecting the PM to the TL improves ownership; taking PM tasks lowers it.",
+      "dependsOn": []
+    }
+  ]
+}

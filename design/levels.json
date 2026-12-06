@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "sessionMinutes": 5,
+  "beats": [
+    {
+      "id": "intake",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "minutes": 1,
+      "newConcepts": ["Readiness", "PM redirect"],
+      "rules": ["K1", "K5"],
+      "goal": "Match leadership style to tech-lead readiness and redirect product pressure."
+    },
+    {
+      "id": "proof",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "minutes": 2,
+      "newConcepts": ["Delegation levels", "Intent-based leadership"],
+      "rules": ["K2", "K3", "K4"],
+      "goal": "Delegate with outcome and context; coach instead of rescuing."
+    },
+    {
+      "id": "release",
+      "kind": "climax",
+      "intendedDifficulty": 5,
+      "minutes": 2,
+      "newConcepts": ["Sustainable quarter"],
+      "rules": ["K4", "K5"],
+      "goal": "Close the quarter through tech leads without hero mode."
+    }
+  ],
+  "turnPressure": {
+    "turnPath": ["index"],
+    "pressurePath": ["pressure"],
+    "checkpoints": [
+      { "turn": 0, "intendedDifficulty": 1 },
+      { "turn": 7, "intendedDifficulty": 3 },
+      { "turn": 14, "intendedDifficulty": 5 }
+    ]
+  }
+}
