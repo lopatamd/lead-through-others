@@ -1,0 +1,14 @@
+{
+  "name": "lead-through-others",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lead Through Others: Game-Anything leadership game",
+  "scripts": {
+    "build:rules": "node ./scripts/build-rules.mjs",
+    "verify": "node /tmp/Game-Anything/harness/cli/ga.mjs verify ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lopatamd/lead-through-others.git"
+  }
+}

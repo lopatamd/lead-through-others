@@ -1,0 +1,1451 @@
+{
+  "version": 1,
+  "game": "lead-through-others",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-06T22:07:01.312Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "ux": {
+      "status": "FAIL",
+      "summary": "U7 844×390, en, informed seed 7 step 3: \"left\" and \"wait\" are 5.1 CSS px apart (need 8) | U9 idle seed 1000 step 21: loss has no meter crossing its threshold or deadline with an unmet target | U20 idle seed 1000 step 21: visible loss cause did not name a crossed meter (none)",
+      "details": {
+        "checks": {
+          "U8": {
+            "status": "PASS",
+            "summary": "U8 layout passed across 56 frames",
+            "details": {
+              "sampled": 56,
+              "failures": 0,
+              "problems": []
+            }
+          },
+          "U7": {
+            "status": "FAIL",
+            "summary": "U7 844×390, en, informed seed 7 step 3: \"left\" and \"wait\" are 5.1 CSS px apart (need 8)",
+            "details": {
+              "sampled": 136,
+              "failures": 8,
+              "problems": [
+                "844×390, en, informed seed 7 step 3: \"left\" and \"wait\" are 5.1 CSS px apart (need 8)",
+                "844×390, en, informed seed 7 step 10: \"left\" and \"wait\" are 5.1 CSS px apart (need 8)",
+                "844×390, en, random seed 7 step 3: \"left\" and \"wait\" are 5.1 CSS px apart (need 8)",
+                "844×390, en, random seed 7 step 10: \"left\" and \"wait\" are 5.1 CSS px apart (need 8)",
+                "844×390, en, informed seed 19 step 3: \"left\" and \"wait\" are 5.1 CSS px apart (need 8)",
+                "844×390, en, informed seed 19 step 10: \"left\" and \"wait\" are 5.1 CSS px apart (need 8)",
+                "844×390, en, random seed 19 step 3: \"left\" and \"wait\" are 5.1 CSS px apart (need 8)",
+                "844×390, en, random seed 19 step 10: \"left\" and \"wait\" are 5.1 CSS px apart (need 8)"
+              ]
+            }
+          },
+          "U3": {
+            "status": "NOT_RUN",
+            "summary": "U3 no [data-ga-preview] on sampled non-idle actions",
+            "details": {
+              "sampled": 88,
+              "failures": 0,
+              "problems": []
+            }
+          },
+          "U4": {
+            "status": "NOT_RUN",
+            "summary": "U4 no [data-ga-delta] on sampled non-idle action previews",
+            "details": {
+              "sampled": 88,
+              "failures": 0,
+              "problems": []
+            }
+          },
+          "U6": {
+            "status": "NOT_RUN",
+            "summary": "U6 no usable [data-ga-turn] state path and phase()",
+            "details": {
+              "sampled": 0,
+              "failures": 0,
+              "problems": []
+            }
+          },
+          "U9": {
+            "status": "FAIL",
+            "summary": "U9 idle seed 1000 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+            "details": {
+              "sampled": 10,
+              "failures": 10,
+              "problems": [
+                "idle seed 1000 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+                "random seed 1000 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+                "misconception seed 1000 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+                "misconception seed 1000 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+                "misconception seed 1000 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+                "misconception seed 1000 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+                "misconception seed 1000 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+                "idle seed 1001 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+                "random seed 1001 step 21: loss has no meter crossing its threshold or deadline with an unmet target",
+                "misconception seed 1001 step 21: loss has no meter crossing its threshold or deadline with an unmet target"
+              ],
+              "attempts": 10,
+              "normalSpeedLosses": 10,
+              "replayProblems": [],
+              "losses": [
+                {
+                  "id": "wait",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 2,
+                      "after": 2,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "reach",
+                      "text": "Delivery 0 missed the target 12."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "idle",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "wait",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 7,
+                      "after": 7,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 18,
+                      "after": 18,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 22,
+                      "after": 22,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "trust",
+                      "text": "You deferred the hard calls. Momentum cooled across squads."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "random",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -6,
+                      "after": -6,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 7,
+                      "after": 7,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -13,
+                      "after": -13,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 2,
+                      "after": 2,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -6,
+                      "after": -6,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 7,
+                      "after": 7,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -13,
+                      "after": -13,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 2,
+                      "after": 2,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -6,
+                      "after": -6,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 7,
+                      "after": 7,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "wait",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 2,
+                      "after": 2,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "reach",
+                      "text": "Delivery 0 missed the target 12."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "idle",
+                    "seed": 1001,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "left",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 3,
+                      "after": 3,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 11,
+                      "after": 11,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 15,
+                      "after": 15,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 17,
+                      "after": 17,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "reach",
+                      "text": "Delivery 11 missed the target 12."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "random",
+                    "seed": 1001,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -7,
+                      "after": -7,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 6,
+                      "after": 6,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1001,
+                    "steps": 21
+                  }
+                }
+              ]
+            }
+          },
+          "U20": {
+            "status": "FAIL",
+            "summary": "U20 idle seed 1000 step 21: visible loss cause did not name a crossed meter (none)",
+            "details": {
+              "sampled": 10,
+              "failures": 10,
+              "problems": [
+                "idle seed 1000 step 21: visible loss cause did not name a crossed meter (none)",
+                "random seed 1000 step 21: visible loss cause did not name a crossed meter (none)",
+                "misconception seed 1000 step 21: visible loss cause did not name a crossed meter (none)",
+                "misconception seed 1000 step 21: visible loss cause did not name a crossed meter (none)",
+                "misconception seed 1000 step 21: visible loss cause did not name a crossed meter (none)",
+                "misconception seed 1000 step 21: visible loss cause did not name a crossed meter (none)",
+                "misconception seed 1000 step 21: visible loss cause did not name a crossed meter (none)",
+                "idle seed 1001 step 21: visible loss cause did not name a crossed meter (none)",
+                "random seed 1001 step 21: visible loss cause did not name a crossed meter (none)",
+                "misconception seed 1001 step 21: visible loss cause did not name a crossed meter (none)"
+              ],
+              "attempts": 10,
+              "normalSpeedLosses": 10,
+              "replayProblems": [],
+              "losses": [
+                {
+                  "id": "wait",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 2,
+                      "after": 2,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "reach",
+                      "text": "Delivery 0 missed the target 12."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "idle",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "wait",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 7,
+                      "after": 7,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 18,
+                      "after": 18,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 22,
+                      "after": 22,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "trust",
+                      "text": "You deferred the hard calls. Momentum cooled across squads."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "random",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -6,
+                      "after": -6,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 7,
+                      "after": 7,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -13,
+                      "after": -13,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 2,
+                      "after": 2,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -6,
+                      "after": -6,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 7,
+                      "after": 7,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -13,
+                      "after": -13,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 2,
+                      "after": 2,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -6,
+                      "after": -6,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 7,
+                      "after": 7,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1000,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "wait",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 2,
+                      "after": 2,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 12,
+                      "after": 12,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "reach",
+                      "text": "Delivery 0 missed the target 12."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "idle",
+                    "seed": 1001,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "left",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 3,
+                      "after": 3,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 11,
+                      "after": 11,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 15,
+                      "after": 15,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 17,
+                      "after": 17,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "reach",
+                      "text": "Delivery 11 missed the target 12."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "random",
+                    "seed": 1001,
+                    "steps": 21
+                  }
+                },
+                {
+                  "id": "right",
+                  "crossed": [],
+                  "meterSamples": [
+                    {
+                      "key": "time",
+                      "name": "Energy",
+                      "level": "danger",
+                      "warned": false,
+                      "before": -7,
+                      "after": -7,
+                      "threshold": 0,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "reach",
+                      "name": "Delivery",
+                      "level": "ok",
+                      "warned": false,
+                      "before": 28,
+                      "after": 28,
+                      "threshold": 12,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "trust",
+                      "name": "Ownership",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 0,
+                      "after": 0,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    },
+                    {
+                      "key": "capability",
+                      "name": "Capability",
+                      "level": "danger",
+                      "warned": false,
+                      "before": 6,
+                      "after": 6,
+                      "threshold": 10,
+                      "side": "below",
+                      "timed": null
+                    }
+                  ],
+                  "thresholdDeclarations": 80,
+                  "levelDeclarations": 80,
+                  "causes": 1,
+                  "causeWaitMs": 0,
+                  "visibleCauses": [
+                    {
+                      "key": "time",
+                      "text": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter."
+                    }
+                  ],
+                  "confirmation": "not sampled",
+                  "run": {
+                    "agent": "misconception",
+                    "seed": 1001,
+                    "steps": 21
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:c7d159fc74bdf78b4d9563d3eb8a216e847ec140a0879d42e0d334d36f1f458d",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:c7d159fc74bdf78b4d9563d3eb8a216e847ec140a0879d42e0d334d36f1f458d"
+  },
+  "reportFile": "qa/subsets/ux/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

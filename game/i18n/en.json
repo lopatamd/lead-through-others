@@ -1,0 +1,198 @@
+{
+  "pause": "Pause",
+  "resume": "Resume",
+  "restart": "Play again",
+  "sound": "Sound",
+  "mute": "Mute",
+  "language": "EN",
+  "paused": "Paused",
+  "tutorial.skip": "Hide tip",
+  "tutorial.replay": "Replay tips",
+  "chapter": ["Sprint 1", "Sprint 2", "Sprint 3", "Sprint 4", "Close"],
+  "score": "Delivery {reach}/{target}",
+  "clock": "Energy {time}",
+  "trust": "Ownership {trust}",
+  "capability": "Capability {capability}",
+  "wait": "Defer",
+  "hold": "Quarter parked",
+  "attribution": "PM bypass",
+  "rights": "Rescue trap",
+  "late": "Burned out",
+  "quiet": "Delivery miss",
+  "reasonAttribution": "Product escalations reached you instead of the tech leads. Ownership collapsed while some features still shipped.",
+  "reasonLate": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter.",
+  "reasonQuiet": "Delivery {reach} missed the target {target}.",
+  "reasonHold": "You deferred the hard calls. Momentum cooled across squads.",
+  "reasonFeature": "Your tech leads carried the quarter. Delivery {reach}, ownership and capability grew.",
+  "reasonAlternate": "Features shipped ({reach}) but the team did not own outcomes. You stayed the bottleneck.",
+  "reasonHouse": "The squads carried delivery ({reach}) while you held direction. A sustainable quarter.",
+  "reasonRights": "Repeated rescues trained the org to wait for you. Ownership stalled.",
+  "feature": "Lead through others",
+  "alternate": "Hollow velocity",
+  "house": "Sustainable quarter",
+  "creatorReturns": "Nina followed through — she has intent and a plan.",
+  "creatorGone": "The TLs are waiting for your guardrails, not your keyboard.",
+  "promiseKept": "Coaching thread open",
+  "promiseEditor": "You took the critical path",
+  "promiseNone": "No coaching pact",
+  "condition": "Stakeholder heat: +{rush}",
+  "creditOk": "TL credit given",
+  "creditMissing": "Credit skipped",
+  "clear": "Guardrails set",
+  "pending": "Ambiguous delegation",
+  "noMaterial": "Inbox clear",
+  "featureCopy": "Shipped",
+  "alternateCopy": "Quick win",
+  "houseCopy": "Squad-owned",
+  "material": "Status: {copy}",
+  "confirm": "Quarter board opened.",
+  "openingDone": "Team pulse reviewed.",
+  "waited": "Time slipped away.",
+  "part": "Sprint {n} · move {total}",
+  "stepLabel": "{n}. {label}",
+  "showed": "Desk update.",
+  "done": "Quarter closed",
+  "why": "{label}",
+  "signFallback": "Commit to the quarter",
+  "mainOnly": "The squad lead needs your intent, not your hands.",
+  "creatorHelps": "They're ready to state intent — coach, don't rescue.",
+  "mountCurrent": "Release train is Omar's to drive.",
+  "title": "Lead Through Others",
+  "subtitle": "Worldline DX · Principal Tech Lead desk",
+  "goal": "Grow your tech leads across five sprints—not the hero, not the delivery manager.",
+  "names": ["Nina", "Omar", "Priya", "Dex"],
+  "licence": "Hersey–Blanchard: match style to readiness.",
+  "first": "Open the quarter board.",
+  "next": "Read the team pulse.",
+  "beats": {
+    "packet": {
+      "cue": "Monday: your first quarter as Principal Tech Lead. Four squads, one desk.",
+      "left": "Open quarter board",
+      "right": "Skip briefing"
+    },
+    "license": {
+      "cue": "Capability, ownership, delivery, and your energy — all visible on one card.",
+      "left": "Review team pulse",
+      "right": "Glance only"
+    },
+    "promise": {
+      "cue": "PM Jordan wants a date on merchant signup. Omar asks what “good” looks like.",
+      "left": "Coach Omar · clarify outcome + context",
+      "right": "Promise the date yourself"
+    },
+    "call": {
+      "cue": "Onboarding incident pages Omar. You're faster on the VPN fix.",
+      "left": "Delegate fix with outcome · coach Omar",
+      "right": "Jump in and patch tonight"
+    },
+    "copy": {
+      "cue": "Launchpad architecture fork: portal vs API-first.",
+      "left": "Set guardrails & principles",
+      "right": "Decide the design yourself"
+    },
+    "file": {
+      "cue": "PM slides need engineering status for the exec review.",
+      "left": "Redirect PM to Nina (onboarding TL)",
+      "right": "Own the deck yourself"
+    },
+    "carry": {
+      "cue": "Priya's proxy integration is red. She's unsure about the rollback.",
+      "left": "Coach: what do you intend to do?",
+      "right": "Take the integration branch"
+    },
+    "shape": {
+      "cue": "Salesforce proxy release tomorrow. Outcome is clear if Priya owns it.",
+      "left": "Delegate outcome + constraints",
+      "right": "Implement the hotfix yourself"
+    },
+    "credit": {
+      "cue": "Nina's team shipped the signup funnel ahead of plan.",
+      "left": "Credit Nina publicly · 1:1 energy",
+      "right": "Move on — next fire"
+    },
+    "terms": {
+      "cue": "Dex is new on the provisioning platform. Task card is vague.",
+      "left": "Delegation L4: outcome + context",
+      "right": "Assign ticket numbers only"
+    },
+    "audience": {
+      "cue": "Exec pings you directly on portal uptime.",
+      "left": "Redirect to Omar with you in support",
+      "right": "Answer the exec yourself"
+    },
+    "proof": {
+      "cue": "Nina is ready for full delegation on signup. Dex still needs direction.",
+      "left": "Coach Nina · confirm intent",
+      "right": "Take the critical signup path"
+    },
+    "side-room": {
+      "cue": "Your coaching pact paid off. Nina states: “I intend to…”",
+      "left": "Affirm intent · 2 energy",
+      "right": "Join as co-driver"
+    },
+    "front-desk": {
+      "cue": "Only escalation routes are open. TLs await guardrails.",
+      "left": "Reserve air-cover for TLs",
+      "right": "Drive the release yourself"
+    },
+    "repair": {
+      "cue": "Provisioning outage — Dex's domain. Production is loud.",
+      "left": "Dex owns fix · you hold context",
+      "right": "SSH in — show how it's done"
+    },
+    "mount": {
+      "cue": "Launchpad release window. Omar's team owns the portal.",
+      "left": "Let Omar run the train",
+      "right": "Micromanage the checklist"
+    },
+    "crew": {
+      "cue": "11pm: “I'll just fix it with AI tonight and show them tomorrow.”",
+      "left": "Hero mode · ship tonight",
+      "right": "Sleep · delegate in the morning"
+    },
+    "check": {
+      "cue": "PM assigns you sprint tasks in the tool.",
+      "left": "Push back — route to TL owners",
+      "right": "Accept and schedule yourself"
+    },
+    "size": {
+      "cue": "Cross-squad dependency on merchant APIs.",
+      "left": "Set direction across TLs",
+      "right": "Sequence it personally"
+    },
+    "sign": {
+      "cue": "Quarter commitment review with leadership.",
+      "left": "TLs state intent · you align",
+      "right": "Personal guarantees on dates"
+    },
+    "delivery": {
+      "cue": "Sprint 5 close: stakeholders want a narrative.",
+      "left": "Close with squad outcomes",
+      "right": "Show your personal deliveries"
+    },
+    "release": {
+      "cue": "Reflection: what leadership muscle did you train?",
+      "left": "Close the quarter",
+      "right": "Close anyway"
+    }
+  },
+  "life": [
+    "Lead through others.",
+    "Four squads, one desk.",
+    "Ownership beats heroics."
+  ],
+  "reflectTitle": "Quarter reflection",
+  "reflectHabits": "Habits this run",
+  "habitDelegate": "Clear delegation",
+  "habitCoach": "Coaching",
+  "habitRedirect": "PM redirect",
+  "habitDirection": "Direction / guardrails",
+  "habitRescue": "Rescuing TLs",
+  "habitHero": "Hero / DIY",
+  "reflectTL": "Tech leads",
+  "reflectTakeaway": "Takeaways",
+  "takeaway1": "Hersey–Blanchard: style should match readiness — coach Priya and Dex, delegate to Nina.",
+  "takeaway2": "Appelo / Marquet: delegation needs outcome + context and “I intend to…” not your keyboard.",
+  "takeaway3": "Larson & Fournier: skip hero mode; send PM heat to TL owners.",
+  "reflectInvite": "Replay with a different style: more coaching, delegation, or PM redirects."
+}

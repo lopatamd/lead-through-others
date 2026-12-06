@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "game": "lead-through-others",
+  "decisions": [
+    {
+      "stage": "target",
+      "source": "production/evidence/target-set.json",
+      "revision": "7c41dedadcde2206c747c5961a05e4936c471570dca51c7a81f10432dc0ae2e7",
+      "verdict": "approve",
+      "note": "Warm desk leadership mock approved for Vasile.",
+      "at": "2026-12-06T21:29:23.939Z",
+      "views": [
+        {
+          "locale": "en",
+          "width": 1280,
+          "height": 800,
+          "path": "production/evidence/target-desktop-en.png",
+          "name": "target-1280x800-en.png",
+          "sha256": "21e0033c6b362a8185854726a220a3d6b7951dd432110e341a6c46f29b4fbe21"
+        },
+        {
+          "locale": "en",
+          "width": 390,
+          "height": 844,
+          "path": "production/evidence/target-phone-en.png",
+          "name": "target-390x844-en.png",
+          "sha256": "d0c63716feb60f050e853cc8605625d96378f7fb3f82ca65fb54026ad7d80ff3"
+        }
+      ]
+    }
+  ]
+}

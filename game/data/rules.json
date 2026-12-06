@@ -1,0 +1,13 @@
+{
+  "restriction": "ND",
+  "browserTier": 0,
+  "returnTrust": 5,
+  "rushMax": 2,
+  "energyBudget": 20,
+  "deliveryTarget": 14,
+  "tiers": [
+    { "minutes": 22, "target": 12, "standby": true },
+    { "minutes": 20, "target": 14, "standby": false },
+    { "minutes": 18, "target": 16, "standby": false }
+  ]
+}
