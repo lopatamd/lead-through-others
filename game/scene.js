@@ -10,14 +10,15 @@ let background, backgroundKey, pixels;
 
 export function composition(w, h) {
   const phone = w < 680;
+  const narrow = w < 400;
   const short = h < 620;
   const near = phone ? .22 : .27;
-  const foot = h * (short ? .63 : phone ? .58 : .63);
+  const foot = h * (narrow ? .52 : short ? .63 : phone ? .58 : .63);
   const size = Math.min(w * (phone ? .36 : .19), h * (short ? .24 : .34), 226);
-  return { w, h, phone, short, foot, size, x: [w * near, w * (1 - near)],
+  return { w, h, phone, narrow, short, foot, size, x: [w * near, w * (1 - near)],
     machine: [w / 2, foot - size * .19],
-    docket: [w * (phone ? .18 : .29), w * (phone ? .82 : .71)],
-    actionY: h * (short ? .76 : .76), speechY: foot - size * 1.08 };
+    docket: [w * (phone ? .16 : .29), w * (phone ? .84 : .71)],
+    actionY: h * (narrow ? .62 : short ? .66 : phone ? .68 : .74), speechY: foot - size * 1.08 };
 }
 
 function lantern(c, x, y, scale, p, oscillation) {

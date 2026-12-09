@@ -63,7 +63,7 @@ function position(el, x, y) {
   el.style.left = x + 'px';
   el.style.top = y + 'px';
 }
-function button(id, label, index, main) {
+function button(id, label, slot, main) {
   const idle = id === 'wait';
   const el = item(ui.objects, 'button', '', {
     type: 'button', class: 'ga-button target ' + (idle ? 'idle' : 'docket'),
@@ -72,11 +72,16 @@ function button(id, label, index, main) {
   if (main) el.dataset.primary = '';
   if (!idle) {
     el.dataset.gaWorldObject = id;
-    item(el, 'span', index ? '▤' : '◆', { 'aria-hidden': 'true', class: 'symbol' });
+    item(el, 'span', slot === 2 ? '▤' : '◆', { 'aria-hidden': 'true', class: 'symbol' });
   }
   item(el, 'span', label);
-  const y = idle ? layout.actionY - (layout.phone ? 52 : 40) : layout.actionY;
-  position(el, idle ? layout.w / 2 : layout.docket[index], y);
+  const deferGap = layout.short ? 96 : layout.phone ? 92 : 56;
+  const y = idle ? layout.actionY - deferGap : layout.actionY;
+  const tri = layout.short && !layout.phone;
+  const x = idle ? layout.w / 2
+    : tri ? layout.w * [.17, .5, .83][slot]
+      : slot === 1 ? layout.w / 2 : layout.docket[slot === 2 ? 1 : 0];
+  position(el, x, y);
   el.onclick = () => {
     const focus = el.matches(':focus-visible');
     if (!paused && G.step(id) && focus) {
@@ -84,15 +89,6 @@ function button(id, label, index, main) {
         .focus({ preventScroll: true });
     }
   };
-}
-function measure(label, meter) {
-  const props = { class: 'measure' };
-  if (meter) Object.assign(props, {
-    'data-ga-meter': meter.id, 'data-ga-meter-label': label,
-    'data-ga-min': 0, 'data-ga-max': meter.max, 'data-ga-threshold': meter.threshold,
-    'data-ga-fail': 'below', 'data-ga-level': meter.warning ? 'danger' : 'ok',
-  });
-  return item(ui.stats, 'span', label, props);
 }
 
 function size() {
@@ -127,14 +123,42 @@ function renderDOM() {
   text(ui.reset, C.restart);
   text(ui.restart, C.restart);
 
-  ui.stats.replaceChildren();
+  const statsRoot = result === 'playing' ? ui.stats : ($('#end-stats') ?? ui.stats);
+  if (result === 'playing') {
+    ui.stats.replaceChildren();
+    let endStats = $('#end-stats');
+    if (endStats) endStats.replaceChildren();
+  } else {
+    let endStats = $('#end-stats');
+    if (!endStats) {
+      endStats = item(ui.end, 'div', '', { id: 'end-stats', 'data-ga-hud': 'critical' });
+      const cause = $('#end [data-ga-cause]');
+      ui.end.insertBefore(endStats, cause);
+    }
+    endStats.replaceChildren();
+    ui.stats.replaceChildren();
+  }
   const sprint = Math.min(5, Math.floor(S.index / 4) + 1);
-  measure(C.chapter[chapter] + ' · ' + t('part', { n: sprint, total: 5 }));
-  measure(t('clock', S), { id: 'time', max: kernel.def.config.tiers[S.tier].minutes, threshold: 0, warning: S.time <= 4 });
-  measure(t('score', S), { id: 'reach', max: 28, threshold: S.target, warning: S.reach < S.target });
+  const measureInto = (label, meter) => {
+    const props = { class: 'measure' };
+    if (meter) Object.assign(props, {
+      'data-ga-meter': meter.id, 'data-ga-meter-label': label,
+      'data-ga-min': 0, 'data-ga-max': meter.max, 'data-ga-threshold': meter.threshold,
+      'data-ga-fail': meter.fail ?? 'below', 'data-ga-level': meter.warning ? 'danger' : 'ok',
+    });
+    return item(statsRoot === ui.stats ? ui.stats : statsRoot, 'span', label, props);
+  };
+  measureInto(C.chapter[chapter] + ' · ' + t('part', { n: sprint, total: 5 }));
+  measureInto(t('clock', S), { id: 'time', max: kernel.def.config.tiers[S.tier].minutes, threshold: 0, warning: S.time <= 4 });
+  measureInto(t('score', S), { id: 'reach', max: 28, threshold: S.target, warning: S.reach < S.target });
   if (S.index > 1) {
-    measure(t('trust', S), { id: 'trust', max: 24, threshold: 10, warning: S.trust < 8 });
-    measure(t('capability', S), { id: 'capability', max: 24, threshold: 10, warning: (S.capability ?? 12) < 8 });
+    measureInto(t('stress', S), { id: 'stress', max: 24, threshold: 22, warning: S.stress >= 14, fail: 'above' });
+    if (!layout?.phone) {
+      measureInto(t('trust', S), { id: 'trust', max: 24, threshold: 12, warning: S.trust < 10 });
+      measureInto(t('capability', S), { id: 'capability', max: 24, threshold: 11, warning: (S.capability ?? 12) < 9 });
+    } else {
+      measureInto(t('trust', S), { id: 'trust', max: 24, threshold: 12, warning: S.trust < 10 });
+    }
   }
   ui.objects.replaceChildren();
   ui.scenery.replaceChildren();
@@ -147,10 +171,15 @@ function renderDOM() {
   if (result === 'playing') {
     const legal = G.legalActions();
     const has = (id) => legal.some((action) => action.id === id);
+    const pickLabel = (id) => {
+      if (id === 'wait') return C.wait;
+      if (id === 'center') return current.center ?? current.left;
+      if (id === 'right') return current.right;
+      return step === 'sign' && S.material !== 'feature' ? C.signFallback : current.left;
+    };
     for (const { id } of legal) {
-      const slot = Number(id === 'right');
-      const label = step === 'sign' && S.material !== 'feature' ? C.signFallback : current[slot ? 'right' : 'left'];
-      button(id, id === 'wait' ? C.wait : label, slot, ['open', 'read'].includes(id));
+      const slot = id === 'right' ? 2 : id === 'center' ? 1 : 0;
+      button(id, pickLabel(id), slot, ['open', 'read'].includes(id));
     }
     let cue = current.cue;
     if (step === 'side-room') cue = has('left') ? C.creatorReturns : C.creatorHelps;
@@ -158,7 +187,7 @@ function renderDOM() {
     if (step === 'copy' && !has('right')) cue = C.mainOnly;
     if (step === 'mount' && !has('right')) cue = C.mountCurrent;
     const heading = item(ui.scenery, 'p', cue, { class: 'annotation scene-line' });
-    position(heading, layout.w / 2, Math.max(layout.h * .242, layout.h * (layout.short ? .30 : .285)));
+    position(heading, layout.w / 2, layout.h * (layout.phone ? .40 : layout.short ? .28 : .26));
     if (S.index >= 2 && S.index <= 18) {
       const card = item(ui.scenery, 'p', C.licence, { class: 'annotation rights-slip' });
       position(card, layout.w / 2, layout.h * .842);
@@ -177,18 +206,29 @@ function renderDOM() {
   const copy = copies[S.material] ? t('material', { copy: C[copies[S.material]] }) : C.noMaterial;
   text(ui.news, [C[promise], copy, S.material !== 'house' && S.index > 7 ? C[S.credit ? 'creditOk' : 'creditMissing'] : '']
     .filter(Boolean).join(' · '));
-  if (result !== 'playing' && S.ending === 'quiet') {
-    const reachMeter = ui.stats.querySelector('[data-ga-meter="reach"]');
-    if (reachMeter) reachMeter.dataset.gaLevel = 'danger';
+  if (result !== 'playing') {
+    const mark = (id, bad) => {
+      const node = ui.stats.querySelector(`[data-ga-meter="${id}"]`) || $('#tally [data-ga-meter="' + id + '"]');
+      if (node && bad) node.dataset.gaLevel = 'danger';
+    };
+    if (S.ending === 'quiet' || S.ending === 'hold') mark('reach', S.reach < S.target);
+    if (S.ending === 'late') mark('stress', S.stress >= 14);
+    if (S.ending === 'attribution' || S.ending === 'rights') mark('trust', S.trust < 12);
   }
   if (result !== 'playing') {
     text($('#end h2'), C.reflectTitle || C[S.ending]);
     const causes = { feature: 'reasonFeature', alternate: 'reasonAlternate', house: 'reasonHouse',
       rights: 'reasonRights', attribution: 'reasonAttribution', late: 'reasonLate', quiet: 'reasonQuiet', hold: 'reasonHold' };
     const cause = $('#end [data-ga-cause]');
-    cause.dataset.gaCause = S.ending === 'late' ? 'time' : ['quiet', 'hold'].includes(S.ending) ? 'reach'
-      : S.ending === 'attribution' ? 'trust' : 'trust';
-    text(cause, t(causes[S.ending] || 'reasonFeature', S));
+    cause.dataset.gaCause = S.ending === 'late' ? (S.stress >= 22 ? 'stress' : 'time')
+      : ['quiet', 'hold'].includes(S.ending) ? 'reach'
+        : S.ending === 'attribution' ? 'trust' : 'trust';
+    const reasonKey = S.ending === 'late' && S.stress >= 22 ? 'reasonLate' : (causes[S.ending] || 'reasonFeature');
+    text(cause, t(reasonKey, S));
+    if (result === 'lost') {
+      cause.dataset.gaLossMeter = S.ending === 'late' && S.stress >= 22 ? 'stress'
+        : ['quiet', 'hold'].includes(S.ending) ? 'reach' : 'trust';
+    }
   text($('#end .recap'), C[S.ending] + ' — ' + C[promise]);
     const tally = $('#tally');
     tally.replaceChildren();
@@ -196,13 +236,25 @@ function renderDOM() {
     item(tally, 'p', `${C.reflectHabits}: ` + [
       [C.habitDelegate, h.delegate], [C.habitCoach, h.coach], [C.habitRedirect, h.redirect],
       [C.habitDirection, h.direction], [C.habitRescue, h.rescue], [C.habitHero, h.hero],
+      [C.habitSoftown, h.softown], [C.habitAnxious, h.anxious],
     ].filter(([, n]) => n).map(([l, n]) => `${l} ${n}`).join(' · ') || '—');
+  const dateLine = S.dateCommits >= 2 ? t('dateOwnerVasile', { count: S.dateCommits })
+      : S.dateCommits === 0 && S.dateOwner !== 'vasile' ? t('dateOwnerTL', { owners: 'Omar, Priya, Nina' })
+        : t('dateOwnerMixed', { count: S.dateCommits });
+    item(tally, 'p', t('reflectDates', { summary: dateLine }));
     const tl = S.tl || {};
     item(tally, 'p', `${C.reflectTL}: Nina ${tl.nina}/4 · Omar ${tl.omar}/4 · Priya ${tl.priya}/4 · Dex ${tl.dex}/4`);
-    item(tally, 'p', `Delivery ${S.reach} / ${S.target} · Ownership ${S.trust} · Capability ${S.capability ?? 12} · Energy ${S.time}`, {
+    const lossReach = S.reach < S.target;
+    const lossStress = S.stress >= 22;
+    item(tally, 'p', t('score', S), {
       'data-ga-meter': 'reach', 'data-ga-min': 0, 'data-ga-max': 28, 'data-ga-threshold': S.target,
-      'data-ga-fail': 'below', 'data-ga-level': S.reach < S.target ? 'danger' : 'ok',
+      'data-ga-fail': 'below', 'data-ga-level': lossReach ? 'danger' : 'ok',
     });
+    item(tally, 'p', t('stress', S), {
+      'data-ga-meter': 'stress', 'data-ga-min': 0, 'data-ga-max': 24, 'data-ga-threshold': 22,
+      'data-ga-fail': 'above', 'data-ga-level': lossStress ? 'danger' : 'ok',
+    });
+    item(tally, 'p', `Ownership ${S.trust} · Capability ${S.capability ?? 12} · Energy ${S.time}`);
     for (const key of ['takeaway1', 'takeaway2', 'takeaway3']) item(tally, 'p', C[key]);
   }
   document.body.classList.toggle('past-tutorial', S.index >= 2);

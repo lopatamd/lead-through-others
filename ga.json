@@ -57,28 +57,35 @@
           "seed": 1,
           "prefix": [],
           "action": "open",
-          "actor": "nina"
+          "actor": "creator"
         },
         {
           "id": "delegate-call",
           "seed": 1,
           "prefix": ["open", "read", "left", "left"],
           "action": "left",
-          "actor": "omar"
+          "actor": "creator"
+        },
+        {
+          "id": "date-soft",
+          "seed": 1,
+          "prefix": ["open", "read"],
+          "action": "center",
+          "actor": "creator"
         },
         {
           "id": "close-quarter",
           "seed": 1,
           "prefix": ["open", "read", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "right", "left", "left", "left", "left"],
           "action": "left",
-          "actor": "nina"
+          "actor": "creator"
         },
         {
           "id": "hero-trap",
           "seed": 1,
           "prefix": ["open", "read", "right", "right", "right", "right"],
           "action": "right",
-          "actor": "omar"
+          "actor": "editor"
         }
       ]
     }
@@ -144,6 +151,15 @@
           "read"
         ],
         "action": "right"
+      },
+      {
+        "id": "intake-promise-soft",
+        "seed": 1,
+        "prefix": [
+          "open",
+          "read"
+        ],
+        "action": "center"
       },
       {
         "id": "release-left",
@@ -234,6 +250,47 @@
           "left"
         ],
         "action": "right"
+      },
+      {
+        "id": "proof-worry-center",
+        "seed": 1,
+        "prefix": [
+          "open",
+          "read",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "action": "center"
+      },
+      {
+        "id": "release-confirm-soft",
+        "seed": 1,
+        "prefix": [
+          "open",
+          "read",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left",
+          "left"
+        ],
+        "action": "center"
       }
     ]
   },

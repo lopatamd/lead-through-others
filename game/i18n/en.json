@@ -13,18 +13,19 @@
   "clock": "Energy {time}",
   "trust": "Ownership {trust}",
   "capability": "Capability {capability}",
+  "stress": "Stress {stress}",
   "wait": "Defer",
   "hold": "Quarter parked",
   "attribution": "PM bypass",
   "rights": "Rescue trap",
   "late": "Burned out",
   "quiet": "Delivery miss",
-  "reasonAttribution": "Product escalations reached you instead of the tech leads. Ownership collapsed while some features still shipped.",
-  "reasonLate": "Energy hit zero — hero fixes and late-night AI sessions consumed the quarter.",
+  "reasonAttribution": "Product escalations reached you instead of the tech leads. Date promises lived on your desk.",
+  "reasonLate": "Stress: you crossed the burnout line and energy collapsed.",
   "reasonQuiet": "Delivery {reach} missed the target {target}.",
   "reasonHold": "You deferred the hard calls. Momentum cooled across squads.",
   "reasonFeature": "Your tech leads carried the quarter. Delivery {reach}, ownership and capability grew.",
-  "reasonAlternate": "Features shipped ({reach}) but the team did not own outcomes. You stayed the bottleneck.",
+  "reasonAlternate": "Features shipped ({reach}) but dates and outcomes still rode on you.",
   "reasonHouse": "The squads carried delivery ({reach}) while you held direction. A sustainable quarter.",
   "reasonRights": "Repeated rescues trained the org to wait for you. Ownership stalled.",
   "feature": "Lead through others",
@@ -71,14 +72,21 @@
       "right": "Skip briefing"
     },
     "license": {
-      "cue": "Capability, ownership, delivery, and your energy — all visible on one card.",
+      "cue": "Capability, ownership, delivery, energy, and stress — all visible on one card.",
       "left": "Review team pulse",
       "right": "Glance only"
     },
     "promise": {
-      "cue": "PM Jordan wants a date on merchant signup. Omar asks what “good” looks like.",
-      "left": "Coach Omar · clarify outcome + context",
-      "right": "Promise the date yourself"
+      "cue": "PM Jordan: “Can we go live end of month on merchant signup?” Omar is the TL.",
+      "left": "Redirect: Omar owns the estimate + context for Jordan",
+      "center": "I'll check with Omar and get back with a yes",
+      "right": "Yes — end of month works. I'll make sure"
+    },
+    "golive": {
+      "cue": "Product lead: “Launchpad portal must ship the 28th.” Priya's squad owns it.",
+      "left": "Priya states the date to product — you give outcome only",
+      "center": "I'll align Priya and confirm the 28th",
+      "right": "Tell them yes — I'll ride shotgun with Priya"
     },
     "call": {
       "cue": "Onboarding incident pages Omar. You're faster on the VPN fix.",
@@ -105,10 +113,11 @@
       "left": "Delegate outcome + constraints",
       "right": "Implement the hotfix yourself"
     },
-    "credit": {
-      "cue": "Nina's team shipped the signup funnel ahead of plan.",
-      "left": "Credit Nina publicly · 1:1 energy",
-      "right": "Move on — next fire"
+    "worry": {
+      "cue": "You delegated a date. Jordan pings: “Still on for month-end?” Your chest tightens.",
+      "left": "Agree check-in cadence + early-warning with the TL",
+      "center": "Ask TL for confidence, risks, and date — stay out of the yes",
+      "right": "Promise Jordan a fallback · or rebuild it tonight with AI"
     },
     "terms": {
       "cue": "Dex is new on the provisioning platform. Task card is vague.",
@@ -150,20 +159,17 @@
       "left": "Hero mode · ship tonight",
       "right": "Sleep · delegate in the morning"
     },
-    "check": {
-      "cue": "PM assigns you sprint tasks in the tool.",
-      "left": "Push back — route to TL owners",
-      "right": "Accept and schedule yourself"
-    },
-    "size": {
-      "cue": "Cross-squad dependency on merchant APIs.",
-      "left": "Set direction across TLs",
-      "right": "Sequence it personally"
+    "confirm": {
+      "cue": "Jordan again: “Can you just confirm we're still good for signup go-live?”",
+      "left": "Loop Omar in with Jordan — Omar owns the answer",
+      "center": "I'll double-check and confirm for you",
+      "right": "Yes, we're good — I've got it"
     },
     "sign": {
-      "cue": "Quarter commitment review with leadership.",
-      "left": "TLs state intent · you align",
-      "right": "Personal guarantees on dates"
+      "cue": "Quarter commitment review. Leadership wants dates on the board.",
+      "left": "Each TL states intent and date on their scope",
+      "center": "I'll validate with TLs and commit for engineering",
+      "right": "You personally guarantee the quarter dates"
     },
     "delivery": {
       "cue": "Sprint 5 close: stakeholders want a narrative.",
@@ -189,10 +195,16 @@
   "habitDirection": "Direction / guardrails",
   "habitRescue": "Rescuing TLs",
   "habitHero": "Hero / DIY",
+  "habitSoftown": "Soft yes (still yours)",
+  "habitAnxious": "Anxious take-back",
   "reflectTL": "Tech leads",
+  "reflectDates": "Date promises: {summary}",
+  "dateOwnerVasile": "You owned {count} commitment(s) — TLs learned estimates are optional.",
+  "dateOwnerTL": "TLs owned dates ({owners}) — you built a reliable promise system.",
+  "dateOwnerMixed": "Mixed ownership: you took {count} date(s); TLs owned the rest.",
   "reflectTakeaway": "Takeaways",
   "takeaway1": "Hersey–Blanchard: style should match readiness — coach Priya and Dex, delegate to Nina.",
-  "takeaway2": "Appelo / Marquet: delegation needs outcome + context and “I intend to…” not your keyboard.",
-  "takeaway3": "Larson & Fournier: skip hero mode; send PM heat to TL owners.",
-  "reflectInvite": "Replay with a different style: more coaching, delegation, or PM redirects."
+  "takeaway2": "Marquet / Appelo: “I intend to…” needs outcome + context — not your yes to PM.",
+  "takeaway3": "Larson & Fournier: the date is the TL's promise; your job is the system that makes promises reliable.",
+  "reflectInvite": "Replay: try redirecting every date ask to the TL who owns the estimate."
 }
