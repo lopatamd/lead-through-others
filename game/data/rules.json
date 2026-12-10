@@ -6,7 +6,7 @@
   "energyBudget": 20,
   "deliveryTarget": 14,
   "tiers": [
-    { "minutes": 22, "target": 13, "standby": true },
+    { "minutes": 22, "target": 14, "standby": true },
     { "minutes": 20, "target": 15, "standby": false },
     { "minutes": 18, "target": 17, "standby": false }
   ]

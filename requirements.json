@@ -70,7 +70,7 @@
       "check": {
         "kind": "state",
         "seed": 1,
-        "script": ["open", "read", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "right", "left", "left", "left", "left", "left"],
+        "script": ["open", "read", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left"],
         "expect": "st !== 'playing' && !!document.querySelector('#tally p')"
       }
     },

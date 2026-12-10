@@ -52,10 +52,10 @@
         ],
         "habit": "hero",
         "m": {
-          "d": 4,
-          "o": -2,
-          "c": -1,
-          "s": 4
+          "d": 1,
+          "o": -3,
+          "c": -2,
+          "s": 5
         },
         "flags": [
           "dateCommit"
@@ -121,10 +121,10 @@
         ],
         "habit": "hero",
         "m": {
-          "d": 4,
-          "o": -2,
-          "c": -1,
-          "s": 4
+          "d": 1,
+          "o": -3,
+          "c": -2,
+          "s": 5
         },
         "flags": [
           "dateCommit"
@@ -406,11 +406,11 @@
         ],
         "habit": "rescue",
         "m": {
-          "d": 4,
+          "d": 1,
           "o": -3,
           "c": -2,
           "e": -3,
-          "s": 3
+          "s": 4
         },
         "flags": []
       }
@@ -1362,6 +1362,7 @@
     ],
     "weight": 5,
     "tl": "multi",
+    "finale": true,
     "three": true,
     "sets": [],
     "options": {

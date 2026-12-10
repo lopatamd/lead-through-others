@@ -106,7 +106,7 @@ function renderDOM() {
   const S = kernel.S, C = local(), result = G.status();
   const step = kernel.def.decision(S);
   const chapter = Math.min(4, Math.max(0, Math.floor((Math.max(0, S.index - 2)) / 4)));
-  const current = C.beats[step] || C.beats.release || { cue: '', left: 'Continue', right: 'Continue' };
+  const current = C.scenarios?.[step] || C.beats?.[step] || C.beats?.release || { cue: '', left: 'Continue', right: 'Continue' };
   document.title = C.title;
   document.documentElement.lang = lang;
   ui.stage.dataset.status = result;
@@ -123,21 +123,10 @@ function renderDOM() {
   text(ui.reset, C.restart);
   text(ui.restart, C.restart);
 
-  const statsRoot = result === 'playing' ? ui.stats : ($('#end-stats') ?? ui.stats);
-  if (result === 'playing') {
-    ui.stats.replaceChildren();
-    let endStats = $('#end-stats');
-    if (endStats) endStats.replaceChildren();
-  } else {
-    let endStats = $('#end-stats');
-    if (!endStats) {
-      endStats = item(ui.end, 'div', '', { id: 'end-stats', 'data-ga-hud': 'critical' });
-      const cause = $('#end [data-ga-cause]');
-      ui.end.insertBefore(endStats, cause);
-    }
-    endStats.replaceChildren();
-    ui.stats.replaceChildren();
-  }
+  const statsRoot = ui.stats;
+  ui.stats.replaceChildren();
+  const endStats = $('#end-stats');
+  if (endStats) endStats.replaceChildren();
   const sprint = Math.min(5, Math.floor(S.index / 4) + 1);
   const measureInto = (label, meter) => {
     const props = { class: 'measure' };
@@ -150,7 +139,8 @@ function renderDOM() {
   };
   measureInto(C.chapter[chapter] + ' · ' + t('part', { n: sprint, total: 5 }));
   measureInto(t('clock', S), { id: 'time', max: kernel.def.config.tiers[S.tier].minutes, threshold: 0, warning: S.time <= 4 });
-  measureInto(t('score', S), { id: 'reach', max: 28, threshold: S.target, warning: S.reach < S.target });
+  const reachWarn = S.reach < S.target || (S.index >= 15 && S.reach < S.target);
+  measureInto(t('score', S), { id: 'reach', max: 28, threshold: S.target, warning: reachWarn });
   if (S.index > 1) {
     measureInto(t('stress', S), { id: 'stress', max: 24, threshold: 22, warning: S.stress >= 14, fail: 'above' });
     if (!layout?.phone) {
@@ -187,8 +177,13 @@ function renderDOM() {
     if (step === 'copy' && !has('right')) cue = C.mainOnly;
     if (step === 'mount' && !has('right')) cue = C.mountCurrent;
     const heading = item(ui.scenery, 'p', cue, { class: 'annotation scene-line' });
-    position(heading, layout.w / 2, layout.h * (layout.phone ? .40 : layout.short ? .28 : .26));
-    if (S.index >= 2 && S.index <= 18) {
+    const sceneY = S.index === 0 ? (layout.phone ? .52 : .42) : (layout.phone ? .40 : layout.short ? .28 : .26);
+    position(heading, layout.w / 2, layout.h * sceneY);
+    if (current.signal && !layout.phone) {
+      const sig = item(ui.scenery, 'p', current.signal, { class: 'annotation readiness-line' });
+      position(sig, layout.w / 2, layout.h * (layout.short ? .34 : .32));
+    }
+    if (S.index >= 2 && S.index <= 16) {
       const card = item(ui.scenery, 'p', C.licence, { class: 'annotation rights-slip' });
       position(card, layout.w / 2, layout.h * .842);
     } else if (S.rush >= 0) {
@@ -199,6 +194,7 @@ function renderDOM() {
 
   ui.objects.inert = paused || result !== 'playing';
   ui.end.hidden = result === 'playing';
+  if (ui.end) ui.end.dataset.result = result;
   ui.menu.hidden = !paused;
   ui.news.hidden = result !== 'playing' || S.index < 3;
   const promise = { creator: 'promiseKept', editor: 'promiseEditor', none: 'promiseNone' }[S.promise];
@@ -216,6 +212,7 @@ function renderDOM() {
     if (S.ending === 'attribution' || S.ending === 'rights') mark('trust', S.trust < 12);
   }
   if (result !== 'playing') {
+    requestAnimationFrame(() => ui.end.scrollTo(0, 0));
     text($('#end h2'), C.reflectTitle || C[S.ending]);
     const causes = { feature: 'reasonFeature', alternate: 'reasonAlternate', house: 'reasonHouse',
       rights: 'reasonRights', attribution: 'reasonAttribution', late: 'reasonLate', quiet: 'reasonQuiet', hold: 'reasonHold' };
@@ -223,8 +220,10 @@ function renderDOM() {
     cause.dataset.gaCause = S.ending === 'late' ? (S.stress >= 22 ? 'stress' : 'time')
       : ['quiet', 'hold'].includes(S.ending) ? 'reach'
         : S.ending === 'attribution' ? 'trust' : 'trust';
+    if (['quiet', 'hold'].includes(S.ending)) cause.dataset.gaCause = 'reach';
     const reasonKey = S.ending === 'late' && S.stress >= 22 ? 'reasonLate' : (causes[S.ending] || 'reasonFeature');
-    text(cause, t(reasonKey, S));
+    const causeText = ['quiet', 'hold'].includes(S.ending) ? t('reasonQuiet', S) : t(reasonKey, S);
+    text(cause, causeText);
     if (result === 'lost') {
       cause.dataset.gaLossMeter = S.ending === 'late' && S.stress >= 22 ? 'stress'
         : ['quiet', 'hold'].includes(S.ending) ? 'reach' : 'trust';
@@ -246,15 +245,22 @@ function renderDOM() {
     item(tally, 'p', `${C.reflectTL}: Nina ${tl.nina}/4 · Omar ${tl.omar}/4 · Priya ${tl.priya}/4 · Dex ${tl.dex}/4`);
     const lossReach = S.reach < S.target;
     const lossStress = S.stress >= 22;
-    item(tally, 'p', t('score', S), {
-      'data-ga-meter': 'reach', 'data-ga-min': 0, 'data-ga-max': 28, 'data-ga-threshold': S.target,
-      'data-ga-fail': 'below', 'data-ga-level': lossReach ? 'danger' : 'ok',
-    });
-    item(tally, 'p', t('stress', S), {
-      'data-ga-meter': 'stress', 'data-ga-min': 0, 'data-ga-max': 24, 'data-ga-threshold': 22,
-      'data-ga-fail': 'above', 'data-ga-level': lossStress ? 'danger' : 'ok',
-    });
+    item(tally, 'p', t('score', S), { class: 'recap-stat' });
+    item(tally, 'p', t('stress', S), { class: 'recap-stat' });
     item(tally, 'p', `Ownership ${S.trust} · Capability ${S.capability ?? 12} · Energy ${S.time}`);
+    const patterns = [];
+    if (h.rescue) patterns.push(`rescued ${h.rescue} time${h.rescue > 1 ? 's' : ''}`);
+    if (h.hero) patterns.push(`hero mode ${h.hero}×`);
+    if (h.redirect) patterns.push(`redirected the PM ${h.redirect} time${h.redirect > 1 ? 's' : ''}`);
+    if (h.delegate) patterns.push(`delegated with outcome ${h.delegate}×`);
+    if (h.coach) patterns.push(`coached ${h.coach}×`);
+    if (S.dateCommits) patterns.push(`you owned ${S.dateCommits} date promise(s)`);
+    item(tally, 'p', t('reflectPatterns', { patterns: patterns.join('; ') || 'steady defaults' }));
+    const practice = S.dateCommits >= 2 ? 'Pick one Jordan ask this week and route it to the owning TL before you reply.'
+      : h.rescue >= 2 ? 'When you feel the rescue urge, book a 15-minute coach slot instead of opening the repo.'
+        : h.redirect >= 3 ? 'Keep redirecting: reply to PMs with “loop [TL] — they own the date.”'
+          : 'In your next 1:1, ask each TL what decision they want back from you.';
+    item(tally, 'p', t('practiceWeek', { practice }));
     for (const key of ['takeaway1', 'takeaway2', 'takeaway3']) item(tally, 'p', C[key]);
   }
   document.body.classList.toggle('past-tutorial', S.index >= 2);

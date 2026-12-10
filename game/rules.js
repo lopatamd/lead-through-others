@@ -1,6 +1,6 @@
 // Built
 (() => {
-  const config = {"restriction":"ND","browserTier":0,"returnTrust":5,"rushMax":2,"energyBudget":20,"deliveryTarget":14,"tiers":[{"minutes":22,"target":13,"standby":true},{"minutes":20,"target":15,"standby":false},{"minutes":18,"target":17,"standby":false}]};
+  const config = {"restriction":"ND","browserTier":0,"returnTrust":5,"rushMax":2,"energyBudget":20,"deliveryTarget":14,"tiers":[{"minutes":22,"target":14,"standby":true},{"minutes":20,"target":15,"standby":false},{"minutes":18,"target":17,"standby":false}]};
 
   const POOL = [
   {
@@ -56,10 +56,10 @@
         ],
         "habit": "hero",
         "m": {
-          "d": 4,
-          "o": -2,
-          "c": -1,
-          "s": 4
+          "d": 1,
+          "o": -3,
+          "c": -2,
+          "s": 5
         },
         "flags": [
           "dateCommit"
@@ -125,10 +125,10 @@
         ],
         "habit": "hero",
         "m": {
-          "d": 4,
-          "o": -2,
-          "c": -1,
-          "s": 4
+          "d": 1,
+          "o": -3,
+          "c": -2,
+          "s": 5
         },
         "flags": [
           "dateCommit"
@@ -410,11 +410,11 @@
         ],
         "habit": "rescue",
         "m": {
-          "d": 4,
+          "d": 1,
           "o": -3,
           "c": -2,
           "e": -3,
-          "s": 3
+          "s": 4
         },
         "flags": []
       }
@@ -1366,6 +1366,7 @@
     ],
     "weight": 5,
     "tl": "multi",
+    "finale": true,
     "three": true,
     "sets": [],
     "options": {
@@ -1496,25 +1497,88 @@
     { id: 'right', type: 'right' },
     { id: 'wait', type: 'wait', idle: true },
   ];
+  const RUN_SLOTS = 17;
   const chapters = ['intake', 'proof', 'release'];
-  const beats = [
-    'packet', 'license', 'promise', 'golive', 'call', 'copy', 'file', 'carry',
-    'shape', 'worry', 'terms', 'audience', 'proof', 'return', 'repair',
-    'mount', 'crew', 'confirm', 'sign', 'delivery', 'release',
-  ];
-  const dateBeats = new Set(['promise', 'golive', 'confirm', 'sign']);
+  const poolById = Object.fromEntries(POOL.map((s) => [s.id, s]));
+  const skillOrder = ['delegate', 'coach', 'direction', 'redirect', 'accountability'];
+
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const spend = (S, n = 1) => { S.time -= n; S.energy = S.time; };
   const habit = (S, name) => { S.habits[name] = (S.habits[name] || 0) + 1; };
-  const grow = (S, tl, d) => { S.tl[tl] = clamp((S.tl[tl] || 1) + d, 1, 4); };
+  const grow = (S, tl, d) => { if (tl && S.tl[tl]) S.tl[tl] = clamp((S.tl[tl] || 1) + d, 1, 4); };
 
   const terminal = {
-    feature: 'won', alternate: 'won', house: 'won',
+    feature: 'won', alternate: 'lost', house: 'won',
     hold: 'lost', rights: 'lost', attribution: 'lost', late: 'lost', quiet: 'lost',
   };
   const status = (S) => terminal[S.ending] ?? 'playing';
-  const phase = (S) => chapters[Math.min(2, Math.floor(Math.max(0, S.index - 2) / 7))];
-  const decision = (S) => beats[S.index] === 'return' ? S.room : beats[S.index] ?? 'release';
+  const phase = (S) => chapters[Math.min(2, Math.floor(Math.max(0, S.index - 2) / 5))];
+
+  function decision(S) {
+    if (S.index === 0) return 'packet';
+    if (S.index === 1) return 'license';
+    if (!S.deck) return 'license';
+    if (S.index >= S.deck.length + 2) return 'release';
+    return S.deck[S.index - 2];
+  }
+
+  function scenarioAt(S) {
+    const id = decision(S);
+    return poolById[id] ?? null;
+  }
+
+  function meetsRequires(sc, flags) {
+    const req = sc.requires || {};
+    for (const key of Object.keys(req)) {
+      if (!!flags[key] !== !!req[key]) return false;
+    }
+    return true;
+  }
+
+  function rand(S) {
+    S._rng = (Math.imul(1664525, S._rng >>> 0) + 1013904223) >>> 0;
+    return S._rng / 0x100000000;
+  }
+
+  function pickWeighted(S, list) {
+    const w = list.reduce((sum, sc) => sum + (sc.weight || 1), 0);
+    let r = rand(S) * w;
+    for (const sc of list) {
+      r -= sc.weight || 1;
+      if (r <= 0) return sc;
+    }
+    return list[list.length - 1];
+  }
+
+  function buildDeck(S) {
+    const flags = S.flags || {};
+    const used = new Set();
+    const deck = [];
+    const avail = () => POOL.filter((sc) => !used.has(sc.id) && !sc.finale && meetsRequires(sc, flags));
+
+    for (const sk of skillOrder) {
+      const candidates = avail().filter((sc) => sc.skills.includes(sk));
+      if (!candidates.length) continue;
+      const chosen = pickWeighted(S, candidates);
+      deck.push(chosen.id);
+      used.add(chosen.id);
+    }
+
+    while (deck.length < RUN_SLOTS - 1) {
+      const candidates = avail();
+      if (!candidates.length) break;
+      const chosen = pickWeighted(S, candidates);
+      deck.push(chosen.id);
+      used.add(chosen.id);
+    }
+
+    const crucible = POOL.find((sc) => sc.id === 'finale-crucible' && meetsRequires(sc, flags));
+    const finale = crucible || POOL.find((sc) => sc.id === 'finale-pressure-stack') || POOL.find((sc) => sc.finale);
+    if (finale) deck.push(finale.id);
+
+    S.deck = deck.slice(0, RUN_SLOTS);
+    S.deckBuilt = true;
+  }
 
   function pressure(S) {
     const budget = config.tiers[S.tier].minutes;
@@ -1526,7 +1590,7 @@
 
   const progress = (S) => {
     if (status(S) === 'won') return 1;
-    const est = 0.08 + S.index * 0.04 + S.reach / 28 + S.trust / 30 + S.capability / 40;
+    const est = 0.08 + S.index * 0.035 + S.reach / 28 + S.trust / 30 + S.capability / 40;
     return clamp(est * 0.85, 0.02, 0.98);
   };
 
@@ -1536,16 +1600,15 @@
       index: 0, tier, time: minutes, energy: minutes, reach: 0, target,
       trust: 11, capability: 11, stress: 6, standby,
       material: 'none', promise: 'none', room: 'front-desk', ending: 'none',
-      edited: false, credit: false, open: false, commercial: false, permission: false,
-      proofed: false, volunteer: false, reserved: false, delivered: false,
       rush: -1, _rush: rush, _surprise: surprise, notice: 'opening', last: '', events: [],
-      ok: true, history: [], pending: [],
+      ok: true, history: [], pending: [], deck: null, deckBuilt: false, flags: {},
       dateOwner: 'none', dateCommits: 0, delegatedDate: false, checkIn: false, pmRelief: 0,
       habits: {
         delegate: 0, coach: 0, rescue: 0, redirect: 0, hero: 0, direction: 0,
         softown: 0, anxious: 0,
       },
-      tl: { nina: 4, omar: 3, priya: 2, dex: 1 }, pressure: 1 / 8,
+      tl: { nina: 4, omar: 3, priya: 3, dex: 1 }, pressure: 1 / 8,
+      _rng: 0,
     };
   }
 
@@ -1564,65 +1627,100 @@
       if (p.kind === 'commit') {
         meter(S, { delivery: -2, ownership: -2, capability: -1, stress: 4 });
         grow(S, p.tl || 'omar', -1);
-        S.pmRelief = Math.max(0, S.pmRelief - 1);
       } else if (p.kind === 'soft') {
         meter(S, { delivery: -1, ownership: -2, stress: 3 });
         grow(S, p.tl || 'omar', -1);
       } else if (p.kind === 'worry') {
         meter(S, { stress: 4, ownership: -1 });
-      } else if (p.kind === 'slip') {
-        if (S.checkIn) {
-          meter(S, { delivery: -1, ownership: 2, capability: 2, stress: -2 });
-          grow(S, p.tl || 'omar', 1);
-          habit(S, 'coach');
-        } else {
-          meter(S, { delivery: -4, ownership: -3, stress: 5 });
-          grow(S, p.tl || 'omar', -1);
-        }
       } else if (p.kind === 'anxious') {
-        meter(S, { delivery: 1, ownership: -3, capability: -2, stress: 4, energy: -2 });
-        grow(S, p.tl || 'omar', -1);
+        meter(S, { delivery: 0, ownership: -3, capability: -2, stress: 4, energy: -2 });
       }
     }
+  }
+
+  function primaryTl(sc) {
+    if (!sc || sc.tl === 'none' || sc.tl === 'multi') return 'omar';
+    return sc.tl;
+  }
+
+  function applyScenario(S, optKey) {
+    const sc = scenarioAt(S);
+    if (!sc) return;
+    const opt = sc.options?.[optKey];
+    if (!opt) return;
+    const tl = primaryTl(sc);
+    const level = S.tl[tl] ?? 2;
+    const m = { ...(opt.m || {}) };
+
+    if (sc.id === 'deleg-senior-nina' && optKey === 'right' && tl === 'nina' && level >= 4) {
+      m.o = (m.o || 0) - 3; m.s = (m.s || 0) + 3;
+    }
+    if (sc.id === 'coach-new-dex' && optKey === 'right' && tl === 'dex' && level <= 2) {
+      m.o = (m.o || 0) - 2; m.c = (m.c || 0) - 1;
+    }
+    if (sc.id === 'incident-night' && optKey === 'left') {
+      S.flags.incidentLed = true;
+      habit(S, 'direction');
+    }
+    if (sc.id === 'away-sprint') {
+      if (S.flags.systemReady) { m.o = (m.o || 0) + 3; m.d = (m.d || 0) + 2; }
+      else { m.d = (m.d || 0) - 3; m.o = (m.o || 0) - 2; m.s = (m.s || 0) + 4; }
+    }
+    if (sc.id === 'redirect-pm-pattern' && S.flags.dateCommit) {
+      if (optKey !== 'left') { m.o = (m.o || 0) - 2; m.s = (m.s || 0) + 2; }
+    }
+
+    if (opt.habit) habit(S, opt.habit);
+    meter(S, {
+      delivery: m.d || 0, ownership: m.o || 0, capability: m.c || 0,
+      stress: m.s || 0, energy: m.e || 0,
+    });
+    if ((opt.tags || []).some((t) => t.endsWith(':follow'))) {
+      meter(S, { delivery: 1, ownership: 1 });
+    }
+    if (opt.habit === 'delegate' || opt.habit === 'redirect') grow(S, tl, 1);
+    if (opt.habit === 'rescue' || opt.habit === 'hero') grow(S, tl, -1);
+
+    for (const f of opt.flags || []) S.flags[f] = true;
+    if (opt.habit === 'rescue') S.flags.rescued = true;
+    if (opt.habit === 'redirect') { S.flags.pmBypass = true; S.promise = 'creator'; }
+    if (opt.habit === 'coach' && sc.id === 'worry-after-deleg') S.checkIn = true;
+    if (opt.habit === 'coach' || opt.habit === 'direction') S.flags.systemReady = true;
+    if (opt.dateOwn) {
+      S.dateOwner = 'vasile';
+      S.dateCommits += 1;
+      S.promise = 'editor';
+      S.flags.dateCommit = true;
+    }
+    if (opt.queue) queue(S, opt.queue.kind, opt.queue.turns, { tl });
+    for (const f of sc.sets || []) S.flags[f] = true;
+    S.lastScenario = sc.id;
   }
 
   function actions(S) {
     const beat = decision(S);
     if (beat === 'packet') return [{ id: 'open', type: 'open' }, moves[3]];
     if (beat === 'license') return [{ id: 'read', type: 'read' }, moves[3]];
-    if (dateBeats.has(beat) || beat === 'worry') return [moves[0], moves[1], moves[2], moves[3]];
-    return [moves[0], moves[2], moves[3]];
+    if (beat === 'release') return [moves[0], moves[2], moves[3]];
+    const sc = poolById[beat];
+    if (!sc) return [moves[0], moves[2], moves[3]];
+    const list = [moves[0]];
+    if (sc.three && sc.options.center) list.push(moves[1]);
+    list.push(moves[2], moves[3]);
+    return list;
   }
 
   function tags(S, { id }) {
     if (id === 'wait') return [];
     const beat = decision(S);
-    const left = id === 'left' || id === 'open' || id === 'read';
-    const center = id === 'center';
-    const right = id === 'right';
-    if (right) return ['K4:violate', 'K1:violate', 'K5:violate', 'K2:violate', 'K3:violate'];
-    if (center && dateBeats.has(beat)) return ['K4:violate', 'K5:violate'];
-    const map = {
-      promise: left ? ['K5:follow', 'K2:follow'] : [],
-      golive: left ? ['K2:follow', 'K5:follow'] : [],
-      call: left ? ['K1:follow', 'K2:follow'] : ['K4:violate'],
-      copy: left ? ['K3:follow'] : ['K4:violate'],
-      file: left ? ['K5:follow'] : ['K5:violate'],
-      carry: left ? ['K2:follow'] : ['K4:violate'],
-      shape: left ? ['K2:follow', 'K1:follow'] : ['K4:violate'],
-      worry: left ? ['K2:follow', 'K1:follow'] : center ? ['K2:follow'] : ['K4:violate', 'K1:violate'],
-      terms: left ? ['K2:follow'] : ['K2:violate'],
-      audience: left ? ['K5:follow'] : ['K5:violate'],
-      proof: left ? ['K1:follow'] : ['K4:violate'],
-      repair: left ? ['K2:follow'] : ['K4:violate'],
-      confirm: left ? ['K5:follow', 'K2:follow'] : [],
-      crew: left ? ['K4:violate', 'K2:violate'] : ['K2:follow', 'K3:follow'],
-      sign: left ? ['K3:follow', 'K2:follow'] : [],
-    };
-    const base = map[beat] || (left ? ['K3:follow'] : []);
-    if (left && id === 'left') return [...base, 'K4:follow'];
-    if (center && beat === 'worry') return ['K4:violate'];
-    return base;
+    if (beat === 'packet' && id === 'open') return ['K4:follow'];
+    if (beat === 'license' && id === 'read') return ['K4:follow'];
+    if (beat === 'release' && id === 'left') return ['K4:follow'];
+    const sc = scenarioAt(S);
+    if (!sc) return [];
+    const key = id === 'left' ? 'left' : id === 'center' ? 'center' : id === 'right' ? 'right' : null;
+    if (!key || !sc.options[key]) return [];
+    return sc.options[key].tags || [];
   }
 
   function finish(S, id) {
@@ -1634,20 +1732,17 @@
     const led = S.habits.delegate + S.habits.coach + S.habits.redirect + S.habits.direction;
     const trap = S.habits.hero + S.habits.rescue + S.habits.softown + S.habits.anxious;
     if (S.dateCommits >= 2 && own < 11) return 'attribution';
-    if (S.habits.hero >= 3 && own < 10) return 'attribution';
     if (del >= tgt && own >= 10 && S.capability >= 9 && led >= 12 && trap <= 5
-      && S.stress <= 14 && S.habits.hero === 0 && S.habits.rescue <= 2 && S.dateCommits === 0) {
-      return led >= 15 ? 'feature' : 'house';
+      && S.stress <= 14 && S.habits.hero === 0 && S.habits.rescue <= 1 && S.dateCommits === 0) {
+      return led >= 16 ? 'feature' : 'house';
     }
-    if (del >= tgt && (S.habits.hero >= 2 || S.dateCommits >= 1 || S.habits.softown >= 2)) return 'alternate';
+    if (del >= tgt && S.dateCommits >= 1 && own < 10) return 'attribution';
+    if (del >= tgt && (S.dateCommits >= 2 || (S.habits.hero >= 2 && S.habits.softown >= 1))) return 'alternate';
+    if (del >= tgt && S.dateCommits >= 1 && trap >= 2) return 'alternate';
     if (del >= tgt && own < 8) return 'attribution';
-    if (S.habits.hero >= 4 && S.energy <= 2) return 'late';
-    if (del < Math.max(5, tgt - 2)) return 'quiet';
     if (S.habits.rescue >= 3 && own < 8) return 'rights';
-    if (id === 'wait') {
-      S.reach = Math.min(S.reach, tgt - 1);
-      return 'hold';
-    }
+    if (del < Math.max(5, tgt - 2)) return 'quiet';
+    if (id === 'wait') return 'hold';
     return 'quiet';
   }
 
@@ -1661,142 +1756,6 @@
     S.energy = S.time;
   }
 
-  function ownDate(S, tl, id, beat) {
-    S.dateOwner = 'vasile';
-    S.dateCommits += 1;
-    meter(S, { delivery: 4, ownership: -2, stress: 4, capability: -1 });
-    habit(S, 'hero');
-    S.pmRelief += 1;
-    S.promise = 'editor';
-    queue(S, 'commit', 2, { tl });
-    if (beat === 'golive') queue(S, 'slip', 3, { tl });
-  }
-
-  function softDate(S, tl) {
-    S.dateOwner = 'vasile';
-    meter(S, { delivery: 3, ownership: -1, stress: 3 });
-    habit(S, 'softown');
-    S.pmRelief += 1;
-    queue(S, 'soft', 1, { tl });
-    queue(S, 'worry', 2, { tl });
-  }
-
-  function redirectDate(S, tl) {
-    S.dateOwner = tl;
-    S.delegatedDate = true;
-    meter(S, { delivery: 1, ownership: 2, capability: 1, stress: -2 });
-    habit(S, 'redirect');
-    habit(S, 'delegate');
-    S.promise = 'creator';
-    grow(S, tl, 1);
-  }
-
-  function applyChoice(S, left, center, right, id) {
-    const beat = decision(S);
-    const picked = id === 'wait' ? 'wait' : left ? 'left' : center ? 'center' : right ? 'right' : id;
-  const tl = beat === 'golive' || beat === 'confirm' ? 'priya' : beat === 'sign' ? 'nina' : 'omar';
-    switch (beat) {
-      case 'promise':
-        if (left) { habit(S, 'coach'); meter(S, { ownership: 2, capability: 1, stress: -1 }); redirectDate(S, 'omar'); }
-        if (center) softDate(S, 'omar');
-        if (right) ownDate(S, 'omar', id, beat);
-        break;
-      case 'golive':
-        if (left) redirectDate(S, 'priya');
-        if (center) softDate(S, 'priya');
-        if (right) ownDate(S, 'priya', id, beat);
-        break;
-      case 'confirm':
-        if (left) redirectDate(S, 'priya');
-        if (center) softDate(S, 'priya');
-        if (right) { ownDate(S, 'priya', id, beat); meter(S, { delivery: 1 }); }
-        break;
-      case 'call':
-        if (left) { meter(S, { delivery: 2, ownership: 2, capability: 2, energy: -1 }); habit(S, 'delegate'); grow(S, 'omar', 1); }
-        if (right) { meter(S, { delivery: 4, ownership: -3, capability: -2, energy: -3, stress: 3 }); habit(S, 'rescue'); grow(S, 'omar', -1); }
-        break;
-      case 'copy':
-        if (left) { meter(S, { capability: 2, ownership: 1, delivery: -1 }); habit(S, 'direction'); S.open = true; }
-        if (right) { meter(S, { delivery: 3, ownership: -2, capability: -1, energy: -2, stress: 2 }); habit(S, 'hero'); S.edited = true; }
-        break;
-      case 'file':
-        if (left) { meter(S, { ownership: 2 }); habit(S, 'redirect'); }
-        if (right) { meter(S, { delivery: 3, ownership: -2, energy: -2, stress: 2 }); habit(S, 'hero'); S.commercial = true; }
-        break;
-      case 'carry':
-        if (left) { meter(S, { ownership: 1, capability: 1, energy: -1, stress: -1 }); habit(S, 'coach'); grow(S, 'priya', 1); }
-        if (right) { meter(S, { delivery: 3, ownership: -2, energy: -2, stress: 2 }); habit(S, 'rescue'); }
-        break;
-      case 'shape':
-        if (left) { meter(S, { delivery: 2, ownership: 2, capability: 2, energy: -1, stress: -1 }); habit(S, 'delegate'); grow(S, 'priya', 1); S.permission = true; }
-        if (right) { meter(S, { delivery: 4, ownership: -3, capability: -2, energy: -4, stress: 4 }); habit(S, 'hero'); }
-        break;
-      case 'worry':
-        if (left) {
-          S.checkIn = true;
-          meter(S, { stress: -4, ownership: 2, capability: 1 });
-          habit(S, 'coach');
-        }
-        if (center) {
-          meter(S, { stress: -2, capability: 1 });
-          habit(S, 'coach');
-        }
-        if (right) {
-          meter(S, { stress: 5, ownership: -2, energy: -2 });
-          habit(S, 'anxious');
-          habit(S, 'hero');
-          queue(S, 'anxious', 1, { tl: S.dateOwner === 'none' ? 'omar' : S.dateOwner });
-        }
-        break;
-      case 'terms':
-        if (left) { meter(S, { ownership: 2, capability: 2, delivery: -1 }); habit(S, 'delegate'); grow(S, 'dex', 1); }
-        if (right) { meter(S, { delivery: 2, ownership: -1, stress: 1 }); habit(S, 'hero'); }
-        break;
-      case 'audience':
-        if (left) { meter(S, { ownership: 2 }); habit(S, 'redirect'); grow(S, 'nina', 1); }
-        if (right) { meter(S, { delivery: 3, ownership: -2, energy: -2, stress: 2 }); habit(S, 'hero'); }
-        break;
-      case 'proof':
-        if (left) { meter(S, { capability: 2, ownership: 1, delivery: 1 }); habit(S, 'coach'); S.proofed = true; }
-        if (right) { meter(S, { delivery: 3, ownership: -2, stress: 2 }); habit(S, 'rescue'); }
-        S.room = left && S.promise === 'creator' && S.trust >= config.returnTrust + S._surprise
-          ? 'side-room' : 'front-desk';
-        break;
-      case 'return':
-        if (left) { spend(S, 2); meter(S, { capability: 2, ownership: 1, stress: -1 }); S.permission = true; habit(S, 'coach'); }
-        if (right) { meter(S, { delivery: 2, ownership: -1, stress: 2 }); habit(S, 'rescue'); S.volunteer = true; }
-        break;
-      case 'repair':
-        if (left) { meter(S, { delivery: 2, ownership: 2, capability: 1, energy: -1 }); habit(S, 'delegate'); S.reserved = true; grow(S, 'dex', 1); }
-        if (right) { meter(S, { delivery: 4, ownership: -2, capability: -2, energy: -3, stress: 3 }); habit(S, 'rescue'); }
-        break;
-      case 'mount':
-        if (left) { meter(S, { delivery: 2, ownership: 2, capability: 2, stress: -1 }); habit(S, 'delegate'); S.delivered = true; grow(S, 'omar', 1); }
-        if (right) { meter(S, { delivery: 4, ownership: -2, energy: -2, stress: 3 }); habit(S, 'hero'); S.delivered = true; }
-        break;
-      case 'crew':
-        if (left) { meter(S, { delivery: -3, ownership: -3, capability: -3, energy: -5, stress: 6 }); habit(S, 'hero'); S.edited = true; }
-        if (right) { meter(S, { delivery: -2, ownership: 2, capability: 2, energy: 2, stress: -3 }); habit(S, 'delegate'); habit(S, 'direction'); }
-        break;
-      case 'sign':
-        if (left) { meter(S, { ownership: 3, capability: 1, delivery: 2, stress: -2 }); habit(S, 'direction'); S.proofed = true; S.dateOwner = 'nina'; }
-        if (center) softDate(S, 'nina');
-        if (right) ownDate(S, 'nina', id, beat);
-        break;
-      case 'delivery':
-        if (left) { meter(S, { delivery: 3, ownership: 1, energy: -1 }); S.delivered = true; }
-        if (right) { meter(S, { delivery: 1, ownership: -2, energy: -2, stress: 2 }); S.delivered = true; }
-        break;
-      case 'release':
-        if (S.stress >= 20) meter(S, { stress: 2 });
-        if (id === 'wait') S.reach = Math.min(S.reach, S.target - 1);
-        S.ending = finish(S, picked) || 'quiet';
-        break;
-      default:
-        break;
-    }
-  }
-
   function apply(S, { id }) {
     settlePending(S);
     const beat = decision(S);
@@ -1808,23 +1767,48 @@
     S.notice = id === 'wait' ? 'wait' : beat + '-' + (left ? 'left' : center ? 'center' : id);
     S.ok = acted || id === 'wait';
 
-    if (beat === 'packet' && id === 'open') { S.reach++; S.index++; S.history.push({ beat, id }); settlePending(S); S.pressure = pressure(S); return; }
-    if (beat === 'license' && id === 'read') { S.trust++; S.capability++; S.stress = clamp(S.stress - 1, 0, 24); S.index++; S.history.push({ beat, id }); settlePending(S); S.pressure = pressure(S); return; }
+    if (beat === 'packet' && id === 'open') {
+      S.reach++; S.index++; S.history.push({ beat, id });
+      S.pressure = pressure(S); return;
+    }
+    if (beat === 'license' && id === 'read') {
+      if (!S.deckBuilt) { S._rng = S._rng || 1; buildDeck(S); }
+      S.trust++; S.capability++; S.reach++;
+      S.stress = clamp(S.stress - 1, 0, 24);
+      S.index++; S.history.push({ beat, id });
+      S.pressure = pressure(S); return;
+    }
     if (id === 'wait' && beat !== 'release') {
       spend(S);
-      if (S.stress >= 21) S.stress = clamp(S.stress + 1, 0, 24);
-      S.stress = clamp(S.stress + 2, 0, 24);
-      S.index++; S.history.push({ beat, id }); S.events = [S.notice]; settlePending(S); S.pressure = pressure(S); return;
+      if (S.stress >= 20) S.stress = clamp(S.stress + 2, 0, 24);
+      S.stress = clamp(S.stress + 1, 0, 24);
+      S.index++; S.history.push({ beat, id }); S.events = [S.notice];
+      settlePending(S); S.pressure = pressure(S); return;
     }
 
-    applyChoice(S, left, center, right, id);
     if (beat === 'release') {
+      const preStress = S.stress;
+      const preReach = S.reach;
+      if (id === 'wait') S.reach = Math.min(S.reach, S.target - 1);
+      if (!acted) S.reach = Math.min(S.reach, S.target - 1);
+      if (preStress >= 20) S.stress = clamp(S.stress + 2, 0, 24);
+      S.ending = finish(S, id) || 'quiet';
+      if ((S.ending === 'quiet' || S.ending === 'hold') && preReach >= S.target) {
+        S.reach = S.target - 1;
+      }
       S.ok = status(S) === 'won';
       S.notice = S.ending;
-    } else if (!acted && beat !== 'release') spend(S);
+      S.index++;
+      S.history.push({ beat, id });
+      return;
+    }
+
+    const optKey = left ? 'left' : center ? 'center' : right ? 'right' : null;
+    if (optKey) applyScenario(S, optKey);
+    else if (!acted) spend(S);
 
     S.index++;
-    if (S.index === 14) S.rush = S._rush;
+    if (S.index === 9) S.rush = S._rush;
     settlePending(S);
     S.pressure = pressure(S);
     S.history.push({ beat, id });
@@ -1834,23 +1818,28 @@
   function observe(S) {
     return {
       index: S.index, time: S.time, energy: S.energy, reach: S.reach, target: S.target, trust: S.trust,
-      capability: S.capability, stress: S.stress, rush: S.rush, edited: S.edited, credit: S.credit, open: S.open,
-      commercial: S.commercial, permission: S.permission, proofed: S.proofed, volunteer: S.volunteer,
-      reserved: S.reserved, delivered: S.delivered, standby: S.standby,
-      material: S.material, promise: S.promise, room: S.room, dateOwner: S.dateOwner,
-      restriction: config.restriction, pressure: S.pressure,
+      capability: S.capability, stress: S.stress, rush: S.rush, deck: S.deck, flags: S.flags,
+      dateOwner: S.dateOwner, restriction: config.restriction, pressure: S.pressure,
     };
   }
 
   window.GAME_RULES = {
-    config, status, phase, decision, actions, tags, apply, progress,
-    init(seed, { int }) { return start(config.browserTier, int(0, 1), int(0, config.rushMax)); },
+    config, status, phase, decision, actions, tags, apply, progress, POOL, poolById,
+    init(seed, { int }) {
+      const S = start(config.browserTier, int(0, 1), int(0, config.rushMax));
+      S._rng = seed || 1;
+      return S;
+    },
     env: {
       observe,
       task({ difficulty }, random) {
         return { tier: difficulty, surprise: Math.floor(random() * 2), rush: Math.floor(random() * (config.rushMax + 1)) };
       },
-      setup(S, { spec }) { Object.assign(S, start(spec.tier, spec.surprise, spec.rush)); },
+      setup(S, { spec }) {
+        const next = start(spec.tier, spec.surprise, spec.rush);
+        next._rng = S._rng || 1;
+        Object.assign(S, next);
+      },
       verify(S) {
         const outcome = status(S);
         return {
@@ -1859,9 +1848,7 @@
         };
       },
       counterfactual(S) {
-        return [{ ...S, _rng: S._rng ^ 711,
-          _surprise: S.index <= 11 ? 1 - S._surprise : S._surprise,
-          _rush: S.rush < 0 ? (S._rush + 1) % (config.rushMax + 1) : S._rush }];
+        return [{ ...S, _rng: (S._rng ^ 711) >>> 0 }];
       },
     },
   };})();

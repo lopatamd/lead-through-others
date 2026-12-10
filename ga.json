@@ -62,28 +62,28 @@
         {
           "id": "delegate-call",
           "seed": 1,
-          "prefix": ["open", "read", "left", "left"],
+          "prefix": ["open", "read", "left"],
           "action": "left",
           "actor": "creator"
         },
         {
           "id": "date-soft",
           "seed": 1,
-          "prefix": ["open", "read"],
+          "prefix": ["open", "read", "left", "left", "left", "left"],
           "action": "center",
           "actor": "creator"
         },
         {
           "id": "close-quarter",
           "seed": 1,
-          "prefix": ["open", "read", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "right", "left", "left", "left", "left"],
+          "prefix": ["open", "read", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left", "left"],
           "action": "left",
           "actor": "creator"
         },
         {
           "id": "hero-trap",
           "seed": 1,
-          "prefix": ["open", "read", "right", "right", "right", "right"],
+          "prefix": ["open", "read", "left", "left", "left", "left", "left", "left", "left"],
           "action": "right",
           "actor": "editor"
         }
@@ -157,7 +157,11 @@
         "seed": 1,
         "prefix": [
           "open",
-          "read"
+          "read",
+          "left",
+          "left",
+          "left",
+          "left"
         ],
         "action": "center"
       },
@@ -180,7 +184,7 @@
           "left",
           "left",
           "left",
-          "right",
+          "left",
           "left",
           "left",
           "left",
@@ -207,7 +211,6 @@
           "left",
           "left",
           "left",
-          "right",
           "left",
           "left",
           "left",
@@ -260,9 +263,6 @@
           "left",
           "left",
           "left",
-          "left",
-          "left",
-          "left",
           "left"
         ],
         "action": "center"
@@ -273,8 +273,6 @@
         "prefix": [
           "open",
           "read",
-          "left",
-          "left",
           "left",
           "left",
           "left",

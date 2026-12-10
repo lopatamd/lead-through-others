@@ -36,7 +36,7 @@ function dateTriple(tl = 'omar', sets = []) {
       right: {
         tags: ['K4:violate', 'K1:violate', 'K5:violate', 'K2:violate'],
         habit: 'hero',
-        m: { d: 4, o: -2, c: -1, s: 4 },
+        m: { d: 1, o: -3, c: -2, s: 5 },
         flags: ['dateCommit'],
         dateOwn: true,
         queue: { kind: 'commit', turns: 2 },
@@ -61,7 +61,7 @@ function delegatePair(sets = []) {
       right: {
         tags: ['K4:violate', 'K2:violate'],
         habit: 'rescue',
-        m: { d: 4, o: -3, c: -2, e: -3, s: 3 },
+        m: { d: 1, o: -3, c: -2, e: -3, s: 4 },
         flags: [],
       },
     },
@@ -704,6 +704,7 @@ const SCENARIOS = [
     skills: ['redirect', 'direction', 'coach'],
     weight: 5,
     tl: 'multi',
+    finale: true,
     three: true,
     sets: [],
     options: {
